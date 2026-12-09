@@ -8,7 +8,7 @@ import { supabase } from "../../../lib/supabase";
 import { toVND, computeBalances, fmt, settleDebts } from "../../../lib/money";
 import { fmtK, formatAmountInput, parseAmount } from "../../../lib/amount";
 import { useWide } from "../../../lib/useWide";
-import { COLORS, SHADOW } from "../../../lib/colors";
+import { COLORS, CTL, CARD_TONAL } from "../../../lib/colors";
 import ModalFocus from "../../../components/ModalFocus";
 import Tip from "../../../components/Tip";
 
@@ -693,7 +693,7 @@ export default function TripPage() {
                   <label htmlFor="t-note" style={fieldLabel}>Ghi chú <span style={{ fontWeight: 400, color: C.text2 }}>(không bắt buộc)</span></label>
                   <input id="t-note" className="inp" placeholder="vd: Duyên trả lại tiền ăn tối" value={fName}
                     onChange={(e) => setFName(e.target.value)} style={{ marginBottom: 14 }} />
-                  <div style={{ fontSize: "0.75rem", color: C.text2, background: C.fill, borderRadius: 10, padding: "8px 12px", marginBottom: 14, lineHeight: 1.5 }}>
+                  <div style={{ fontSize: "0.75rem", color: C.text2, background: CTL, borderRadius: 10, padding: "8px 12px", marginBottom: 14, lineHeight: 1.5 }}>
                     Dùng khi A đưa tiền lại cho B để trả nợ. Khoản này không tính vào chi phí.
                     Nếu A trả hộ một khoản chi cho B (vd tiền homestay), nhập ở tab Khoản chi: A trả, chia cho B.
                   </div>
@@ -704,7 +704,7 @@ export default function TripPage() {
                 <div role="alert" style={{ fontSize: "0.8125rem", color: C.ink, background: C.attention, borderRadius: 10, padding: "9px 12px", marginBottom: 10 }}>{formError}</div>
               )}
               <button type="button" onClick={addEntry} disabled={busy}
-                style={{ width: "100%", padding: 12, background: busy ? C.fill : (fType === "expense" ? C.coral : C.purple), color: busy ? C.text2 : fType === "expense" ? C.ink : "#fff", border: "none", borderRadius: 10, fontWeight: 700, fontSize: "0.9375rem", cursor: busy ? "wait" : "pointer" }}>
+                style={{ width: "100%", padding: 12, background: busy ? CTL : (fType === "expense" ? C.coral : C.purple), color: busy ? C.text2 : fType === "expense" ? C.ink : "#fff", border: "none", borderRadius: 10, fontWeight: 700, fontSize: "0.9375rem", cursor: busy ? "wait" : "pointer" }}>
                 {busy ? "Đang lưu..." : editingId ? "Cập nhật khoản này" : (fType === "expense" ? "Lưu khoản chi" : "Ghi nhận trả nợ")}
               </button>
             </div>
@@ -714,21 +714,21 @@ export default function TripPage() {
     <div style={{ minHeight: "100vh", background: C.paper, color: C.ink }}>
       <ModalFocus />
       <style>{`
-        .chip { display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border:none; border-radius:999px; white-space:nowrap; background:${C.fill}; color:${C.ink}; cursor:pointer; font:inherit; font-size:0.84375rem; user-select:none; transition: background-color .15s, color .15s; }
+        .chip { display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border:none; border-radius:999px; white-space:nowrap; background:var(--ctl); color:${C.ink}; cursor:pointer; font:inherit; font-size:0.84375rem; user-select:none; transition: background-color .15s, color .15s; }
         .chip.on { background:${C.tealText}; color:#fff; }
         .entry { transition: box-shadow .15s, transform .1s; }
-        .entry:hover { box-shadow: 0 2px 8px rgba(2,48,71,.12) !important; }
+        .entry:hover { box-shadow: inset 0 0 0 1px ${C.line} !important; }
         .entry:active { transform: scale(.99); }
         @media (prefers-reduced-motion: reduce) { .chip, .entry { transition: none; } .entry:active { transform: none; } }
-        .inp { width:100%; padding:12px 12px; border:none; border-radius:10px; background:${C.fill}; font-size:1rem; outline:none; box-shadow:0 0 0 0 rgba(33,158,188,0); transition: box-shadow .15s; }
+        .inp { width:100%; padding:12px 12px; border:none; border-radius:10px; background:var(--ctl); font-size:1rem; outline:none; box-shadow:0 0 0 0 rgba(33,158,188,0); transition: box-shadow .15s; }
         .inp:focus { box-shadow:0 0 0 2px ${C.teal}; }
-        .receipt { background:#fff; border-radius:14px; position:relative; box-shadow:0 1px 3px rgba(2,48,71,.08); }
+        .receipt { background:${C.fill}; --ctl:#fff; border-radius:14px; position:relative; }
         .receipt:before { content:""; position:absolute; top:-7px; left:0; right:0; height:14px;
-          background:radial-gradient(circle at 8px 0px, transparent 7px, #fff 7.5px); background-size:18px 14px; }
+          background:radial-gradient(circle at 8px 0px, transparent 7px, ${C.fill} 7.5px); background-size:18px 14px; }
         .tabs-wide .tabbtn { padding-left:18px; padding-right:18px; }
         .tabbtn { flex:1; padding:11px 0; border:none; background:transparent; font-size:0.875rem; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; color:${C.text2}; }
         .tabbtn.on { color:${C.tealDark}; border-bottom-color:${C.coral}; }
-        .typebtn { flex:1; padding:11px 0; border:none; background:${C.fill}; font-size:0.84375rem; font-weight:600; cursor:pointer; color:${C.text2}; }
+        .typebtn { flex:1; padding:11px 0; border:none; background:var(--ctl); font-size:0.84375rem; font-weight:600; cursor:pointer; color:${C.text2}; }
         .typebtn.on { background:${C.ink}; color:#fff; }
         .sheet { animation: sheet-up .22s cubic-bezier(.16,1,.3,1); }
         .scrim { animation: scrim-in .2s ease-out; }
@@ -853,7 +853,7 @@ export default function TripPage() {
               </div>
             )}
 
-            <div style={{ background: "#fff", boxShadow: SHADOW.card, borderRadius: 14, padding: "13px 16px", marginBottom: 14, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <div style={{ ...CARD_TONAL, borderRadius: 14, padding: "13px 16px", marginBottom: 14, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               {!editingItin && trip.itinerary_url && (
                 <>
                   <a href={trip.itinerary_url} target="_blank" rel="noopener noreferrer"
@@ -893,7 +893,7 @@ export default function TripPage() {
                 // Cả hàng là một nút: bấm để đổ khoản này lên form sửa
                 <button type="button" key={e.id} className="btn-reset entry" onClick={() => startEdit(e)} aria-current={isEditing || undefined}
                   aria-label={`Sửa ${isTransfer ? `${nameOf(e.payer_id)} trả nợ ${nameOf(e.participant_ids[0])}` : e.name}, ${fmt(vnd)}`}
-                  style={{ width: "100%", background: isTransfer ? C.fill : "#fff", boxShadow: isEditing ? `0 0 0 2px ${C.coral}` : SHADOW.card, borderRadius: 12, padding: "12px 12px 12px 14px", marginBottom: 9, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+                  style={{ width: "100%", background: isTransfer ? C.selected : C.fill, boxShadow: isEditing ? `0 0 0 2px ${C.coral}` : "none", borderRadius: 12, padding: "12px 12px 12px 14px", marginBottom: 9, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                   <div style={{ minWidth: 0 }}>
                     {isTransfer ? (
                       <>
@@ -935,7 +935,7 @@ export default function TripPage() {
           {wide && (
             // Máy tính: form luôn mở bên phải, bấm một khoản bên trái để nạp vào đây mà sửa
             <aside aria-labelledby="panel-title"
-              style={{ position: "sticky", top: 60, background: editingId ? C.attention : "#fff", borderRadius: 14, boxShadow: editingId ? `0 0 0 2px ${C.coral}, 0 4px 16px rgba(2,48,71,.10)` : "0 4px 16px rgba(2,48,71,.10)", padding: 18, maxHeight: "calc(100vh - 80px)", overflowY: "auto" }}>
+              style={{ position: "sticky", top: 60, background: editingId ? C.attention : C.fill, "--ctl": "#fff", borderRadius: 14, boxShadow: editingId ? `0 0 0 2px ${C.coral}` : "none", padding: 18, maxHeight: "calc(100vh - 80px)", overflowY: "auto" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
                 <h2 id="panel-title" style={{ flex: 1, fontSize: "1.0625rem", fontWeight: 800, color: C.ink }}>{editingId ? "Sửa khoản đã nhập" : "Thêm khoản mới"}</h2>
                 {editingId && (
@@ -961,8 +961,8 @@ export default function TripPage() {
           <div>
             {/* "Phần của bạn": câu trả lời cuối chuyến (chuyển cho ai, bao nhiêu) nằm ngay đầu tab */}
             {(() => {
-              const card = { background: "#fff", boxShadow: SHADOW.card, borderRadius: 14, padding: 16, display: "grid", gap: 10 };
-              const row = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, background: C.fill, borderRadius: 10, padding: "10px 12px" };
+              const card = { ...CARD_TONAL, borderRadius: 14, padding: 16, display: "grid", gap: 10 };
+              const row = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, background: CTL, borderRadius: 10, padding: "10px 12px" };
               const bigLabel = { fontSize: "0.8125rem", color: C.text2 };
               const bigNum = (color) => ({ fontSize: "1.5rem", fontWeight: 800, color, fontVariantNumeric: "tabular-nums", lineHeight: 1.2 });
 
@@ -1034,7 +1034,7 @@ export default function TripPage() {
                       <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "0.8125rem", color: C.text2 }}>
                         <button type="button" onClick={() => setQrView(me.id)} aria-label="Xem mã QR nhận tiền của bạn"
                           style={{ border: "none", padding: 2, margin: -2, background: "none", cursor: "pointer", display: "flex", flexShrink: 0 }}>
-                          <img src={me.qr_url} alt="" style={{ width: 40, height: 40, borderRadius: 6, objectFit: "cover", boxShadow: "0 1px 3px rgba(2,48,71,.15)" }} />
+                          <img src={me.qr_url} alt="" style={{ width: 40, height: 40, borderRadius: 6, objectFit: "cover", border: `1px solid ${C.line}` }} />
                         </button>
                         Mã QR của bạn đã sẵn sàng để mọi người quét.
                       </div>
@@ -1078,7 +1078,7 @@ export default function TripPage() {
                   // Tên người trả → người nhận trên một hàng, số tiền bên dưới, nút QR canh phải:
                   // không còn tràn khỏi hóa đơn trên màn hình 375px
                   return (
-                    <div key={i} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", columnGap: 10, rowGap: 2, alignItems: "center", padding: "10px 8px", margin: "0 -4px", borderRadius: 10, background: mineRow ? C.fill : "transparent" }}>
+                    <div key={i} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", columnGap: 10, rowGap: 2, alignItems: "center", padding: "10px 8px", margin: "0 -4px", borderRadius: 10, background: mineRow ? CTL : "transparent" }}>
                       <div style={{ fontSize: "0.875rem", fontWeight: 700, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minWidth: 0 }}>
                         <span style={{ color: C.orangeText }}>{t.from}{t.fromId === meId ? " (bạn)" : ""}</span>
                         <ArrowRight size={14} weight="bold" color={C.text2} aria-label="chuyển cho" />
@@ -1089,7 +1089,7 @@ export default function TripPage() {
                           <Scan size={15} weight="bold" aria-hidden="true" />Quét QR
                         </button>
                       ) : t.toId === meId ? (
-                        <label style={{ ...qrBtn, background: C.fill, color: C.ink }}>
+                        <label style={{ ...qrBtn, background: CTL, color: C.ink }}>
                           <Plus size={14} weight="bold" aria-hidden="true" />{qrBusyId === meId ? "Đang tải..." : "Thêm QR"}
                           <input type="file" accept="image/*" className="sr-only"
                             onChange={(ev) => uploadQR(me, ev.target.files[0])} />
@@ -1116,7 +1116,7 @@ export default function TripPage() {
               return (
                 <>
                   <h2 style={sectionHead}>Mã QR nhận tiền</h2>
-                  <div style={{ background: "#fff", boxShadow: SHADOW.card, borderRadius: 14, padding: "6px 16px 12px" }}>
+                  <div style={{ ...CARD_TONAL, borderRadius: 14, padding: "6px 16px 12px" }}>
                     {receivers.map((m, idx) => {
                       const from = transactions.filter((t) => t.toId === m.id).length;
                       const label = m.id === meId ? "bạn" : m.name;
@@ -1130,7 +1130,7 @@ export default function TripPage() {
                             <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
                               <button type="button" onClick={() => setQrView(m.id)} aria-label={`Xem mã QR của ${label}`}
                                 style={{ border: "none", padding: 0, background: "none", cursor: "pointer", display: "flex" }}>
-                                <img src={m.qr_url} alt="" style={{ width: 40, height: 40, borderRadius: 6, objectFit: "cover", boxShadow: "0 1px 3px rgba(2,48,71,.15)" }} />
+                                <img src={m.qr_url} alt="" style={{ width: 40, height: 40, borderRadius: 6, objectFit: "cover", border: `1px solid ${C.line}` }} />
                               </button>
                               <label style={{ fontSize: "0.8125rem", color: C.ink, fontWeight: 600, cursor: "pointer", padding: "8px 0", whiteSpace: "nowrap" }}>
                                 {qrBusyId === m.id ? "Đang tải ảnh..." : "Đổi ảnh"}
@@ -1138,7 +1138,7 @@ export default function TripPage() {
                               </label>
                             </div>
                           ) : (
-                            <label style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.8125rem", color: C.ink, fontWeight: 700, background: C.fill, borderRadius: 9, padding: "9px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>
+                            <label style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.8125rem", color: C.ink, fontWeight: 700, background: CTL, borderRadius: 9, padding: "9px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>
                               <Plus size={14} weight="bold" aria-hidden="true" />{qrBusyId === m.id ? "Đang tải ảnh..." : `Thêm QR của ${label}`}
                               <input type="file" accept="image/*" className="sr-only" onChange={(ev) => uploadQR(m, ev.target.files[0])} />
                             </label>
@@ -1164,7 +1164,7 @@ export default function TripPage() {
                   ? ["Chi trước chuyến đi", `${Math.round((prepaidTotal / Math.max(totalVND, 1)) * 100)}%`]
                   : ["Số khoản chi", String(realExpenses.length)],
               ].map(([k, v], idx) => (
-                <div key={k} style={{ background: "#fff", boxShadow: SHADOW.card, borderRadius: 12, padding: "11px 12px", minWidth: 0, gridColumn: !wide && idx === 0 ? "1 / -1" : undefined }}>
+                <div key={k} style={{ ...CARD_TONAL, borderRadius: 12, padding: "11px 12px", minWidth: 0, gridColumn: !wide && idx === 0 ? "1 / -1" : undefined }}>
                   <div style={{ fontSize: "0.75rem", color: C.text2 }}>{k}</div>
                   <div style={{ fontSize: wide ? "1.0625rem" : "1rem", fontWeight: 800, marginTop: 2, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{v}</div>
                 </div>
@@ -1173,7 +1173,7 @@ export default function TripPage() {
 
             {/* Gộp "chi phí mỗi người" và "số dư từng người" thành một bảng: mỗi người một dòng */}
             <h2 style={sectionHead}>Chi tiết từng người</h2>
-            <div style={{ background: "#fff", boxShadow: SHADOW.card, borderRadius: 14, padding: "14px 16px" }}>
+            <div style={{ ...CARD_TONAL, borderRadius: 14, padding: "14px 16px" }}>
               {(() => {
                 // Điện thoại: rút gọn số (2.818k) để 4 cột vừa màn hình; máy tính: số đầy đủ
                 const num = (n) => (wide ? Math.round(n).toLocaleString("vi-VN") : fmtK(n));
@@ -1258,7 +1258,7 @@ export default function TripPage() {
           };
           const bgFor = (net, level) => {
             const k = Math.round(net / 1000);
-            if (k === 0) return "#fff";
+            if (k === 0) return C.fill;
             const set = level === "soft" ? [T.pos2, T.neg2] : level === "strong" ? [T.posStrong, T.negStrong] : [T.pos, T.neg];
             return k > 0 ? set[0] : set[1];
           };
@@ -1304,7 +1304,7 @@ export default function TripPage() {
             const defaultNote = e.name === "Chuyển tiền" || e.name === "Trả nợ";
             return (
               <tr key={e.id}>
-                <td style={{ ...itemCell, background: isT ? C.fill : "#fff", padding: 0 }}>
+                <td style={{ ...itemCell, background: isT ? C.selected : C.fill, padding: 0 }}>
                   <button type="button" className="btn-reset" onClick={() => { setTab("expenses"); startEdit(e); }}
                     aria-label={`Sửa ${isT ? "khoản trả nợ" : e.name}`}
                     style={{ display: "block", width: "100%", padding: itemCell.padding, borderRadius: 6 }}>
@@ -1323,7 +1323,7 @@ export default function TripPage() {
                   const zero = Math.round(net / 1000) === 0;
                   return (
                     <td key={m.id}
-                      style={{ ...numCell, background: involved ? bgFor(net, isT ? "soft" : "normal") : "#fff", color: !involved || zero ? C.text2 : C.ink, fontWeight: involved && !zero ? 700 : 400 }}>
+                      style={{ ...numCell, background: involved ? bgFor(net, isT ? "soft" : "normal") : C.fill, color: !involved || zero ? C.text2 : C.ink, fontWeight: involved && !zero ? 700 : 400 }}>
                       {involved ? signedK(net) : "—"}
                     </td>
                   );
@@ -1334,7 +1334,7 @@ export default function TripPage() {
 
           if (entries.length === 0) {
             return (
-              <div style={{ background: "#fff", boxShadow: SHADOW.card, borderRadius: 12, padding: 20, textAlign: "center", color: C.text2, fontSize: "0.875rem" }}>
+              <div style={{ ...CARD_TONAL, borderRadius: 12, padding: 20, textAlign: "center", color: C.text2, fontSize: "0.875rem" }}>
                 Chưa có khoản nào để tổng hợp.
               </div>
             );
@@ -1369,16 +1369,16 @@ export default function TripPage() {
                     {trfRows.map(renderRow)}
                     <tr><td colSpan={members.length + 1} style={{ height: 8, padding: 0, background: "transparent" }}></td></tr>
                     <tr>
-                      <td style={{ ...itemCell, background: "#fff" }}>
+                      <td style={{ ...itemCell, background: C.fill }}>
                         <div style={{ fontWeight: 700, color: C.ink }}>Chi phí</div>
                         <div style={subStyle}>phần phải chịu</div>
                       </td>
                       {orderedMembers.map((m) => (
-                        <td key={m.id} style={{ ...numCell, background: "#fff", color: C.ink, fontWeight: 700 }}>{fmtK(detail[m.id].shareExp)}</td>
+                        <td key={m.id} style={{ ...numCell, background: C.fill, color: C.ink, fontWeight: 700 }}>{fmtK(detail[m.id].shareExp)}</td>
                       ))}
                     </tr>
                     <tr>
-                      <td style={{ ...itemCell, background: "#fff" }}>
+                      <td style={{ ...itemCell, background: C.fill }}>
                         <div style={{ fontWeight: 700, color: C.ink }}>Số dư</div>
                         <div style={subStyle}>nhận lại / trả thêm</div>
                       </td>
@@ -1413,7 +1413,7 @@ export default function TripPage() {
       {tab === "expenses" && !sheetOpen && !wide && (
         <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 20, padding: "0 16px calc(14px + env(safe-area-inset-bottom, 0px))", pointerEvents: "none" }}>
           <button type="button" onClick={openAdd}
-            style={{ pointerEvents: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%", maxWidth: 608, margin: "0 auto", padding: 14, background: C.coral, color: C.ink, border: "none", borderRadius: 14, fontWeight: 800, fontSize: "0.9375rem", cursor: "pointer", boxShadow: "0 6px 18px rgba(2,48,71,.22)" }}>
+            style={{ pointerEvents: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%", maxWidth: 608, margin: "0 auto", padding: 14, background: C.coral, color: C.ink, border: "none", borderRadius: 14, fontWeight: 800, fontSize: "0.9375rem", cursor: "pointer", boxShadow: "0 0 0 4px #fff" }}>
             <Plus size={17} weight="bold" aria-hidden="true" />Thêm khoản chi
           </button>
         </div>
@@ -1424,7 +1424,7 @@ export default function TripPage() {
         <div className="scrim" onClick={closeSheet}
           style={{ position: "fixed", inset: 0, background: "rgba(2,48,71,.45)", zIndex: 60, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
           <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onClick={(e) => e.stopPropagation()}
-            style={{ background: editingId ? C.attention : "#fff", width: "100%", maxWidth: 640, maxHeight: "92dvh", overflowY: "auto", borderRadius: "18px 18px 0 0", padding: "8px 16px calc(16px + env(safe-area-inset-bottom, 0px))", boxShadow: "0 -8px 30px rgba(2,48,71,.18)" }}>
+            style={{ background: editingId ? C.attention : "#fff", width: "100%", maxWidth: 640, maxHeight: "92dvh", overflowY: "auto", borderRadius: "18px 18px 0 0", padding: "8px 16px calc(16px + env(safe-area-inset-bottom, 0px))" }}>
             <div style={{ width: 38, height: 4, borderRadius: 4, background: C.line, margin: "0 auto 8px" }} aria-hidden="true" />
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
               <h2 id="sheet-title" style={{ flex: 1, fontSize: "1.0625rem", fontWeight: 800, color: C.ink }}>{editingId ? "Sửa khoản đã nhập" : "Thêm khoản mới"}</h2>

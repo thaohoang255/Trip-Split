@@ -6,7 +6,7 @@ import { CaretRight, X } from "@phosphor-icons/react";
 import { supabase } from "../lib/supabase";
 import { computeBalances, fmt } from "../lib/money";
 import { useWide } from "../lib/useWide";
-import { COLORS, SHADOW } from "../lib/colors";
+import { COLORS, CTL, CARD_TONAL } from "../lib/colors";
 
 // ============================================================
 // TRANG CHỦ
@@ -130,7 +130,7 @@ export default function HomePage() {
   function renderTripCard(t) {
     return (
       <a key={t.id} href={`/trip/${t.code}`} style={{ textDecoration: "none", color: "inherit" }}>
-        <div style={{ background: "#fff", boxShadow: SHADOW.card, borderRadius: 12, padding: "12px 14px", marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+        <div style={{ background: CTL, borderRadius: 12, padding: "12px 14px", marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
           <div>
             <div style={{ fontWeight: 600, fontSize: "0.90625rem", display: "flex", alignItems: "center", gap: 8 }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill={C.teal} style={{ flexShrink: 0, transform: "rotate(45deg)" }}>
@@ -196,7 +196,7 @@ export default function HomePage() {
               const gets = t.myNet !== null && t.myNet > 1;
               return (
                 <a key={t.code} href={`/trip/${t.code}`} style={{ textDecoration: "none", color: "inherit" }}>
-                  <div style={{ background: "#fff", boxShadow: SHADOW.card, borderRadius: 12, padding: "12px 12px 12px 14px", marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+                  <div style={{ ...CARD_TONAL, borderRadius: 12, padding: "12px 12px 12px 14px", marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 700, fontSize: "0.90625rem" }}>{t.name}</div>
                       <div style={{ fontSize: "0.75rem", color: C.text2, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.members.join(" · ")}</div>
@@ -214,7 +214,7 @@ export default function HomePage() {
         )}
 
         {/* ===== Form tạo chuyến đi ===== */}
-        <form onSubmit={(e) => { e.preventDefault(); createTrip(); }} style={{ gridArea: "form", background: "#fff", boxShadow: SHADOW.card, borderRadius: 16, padding: 20 }}>
+        <form onSubmit={(e) => { e.preventDefault(); createTrip(); }} style={{ gridArea: "form", ...CARD_TONAL, borderRadius: 16, padding: 20 }}>
           <h2 style={{ fontWeight: 800, fontSize: "1.0625rem", marginBottom: 14 }}>Tạo chuyến đi mới</h2>
 
           <label htmlFor="trip-name" style={{ display: "block", fontSize: "0.78125rem", fontWeight: 600, marginBottom: 6 }}>Tên chuyến đi</label>
@@ -223,7 +223,7 @@ export default function HomePage() {
             placeholder="vd: Đà Lạt tháng 7"
             value={tripName}
             onChange={(e) => setTripName(e.target.value)}
-            style={{ width: "100%", padding: "12px 13px", border: "none", background: C.fill, borderRadius: 10, fontSize: "1rem", marginBottom: 14 }}
+            style={{ width: "100%", padding: "12px 13px", border: "none", background: CTL, borderRadius: 10, fontSize: "1rem", marginBottom: 14 }}
           />
 
           <div id="members-label" style={{ fontSize: "0.78125rem", fontWeight: 600, marginBottom: 6 }}>Thành viên <span style={{ fontWeight: 400, color: C.text2 }}>(nhập tên, không cần tài khoản)</span></div>
@@ -234,13 +234,13 @@ export default function HomePage() {
                 aria-labelledby="members-label"
                 value={name}
                 onChange={(e) => setMemberName(i, e.target.value)}
-                style={{ flex: 1, padding: "12px 13px", border: "none", background: C.fill, borderRadius: 10, fontSize: "1rem" }}
+                style={{ flex: 1, padding: "12px 13px", border: "none", background: CTL, borderRadius: 10, fontSize: "1rem" }}
               />
               {memberNames.length > 2 && (
                 <button
                   type="button"
                   onClick={() => setMemberNames((prev) => prev.filter((_, idx) => idx !== i))}
-                  style={{ background: C.fill, border: "none", borderRadius: 10, padding: "0 14px", cursor: "pointer", color: C.text2, display: "flex", alignItems: "center" }}
+                  style={{ background: CTL, border: "none", borderRadius: 10, padding: "0 14px", cursor: "pointer", color: C.text2, display: "flex", alignItems: "center" }}
                   aria-label={`Xóa ${name || `người ${i + 1}`}`}
                 ><X size={16} weight="bold" /></button>
               )}
@@ -250,7 +250,7 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => setMemberNames((prev) => [...prev, ""])}
-            style={{ background: C.fill, border: "none", borderRadius: 10, padding: "9px 16px", cursor: "pointer", fontSize: "0.84375rem", color: C.tealDark, fontWeight: 600, marginBottom: 16, width: "100%" }}
+            style={{ background: CTL, border: "none", borderRadius: 10, padding: "9px 16px", cursor: "pointer", fontSize: "0.84375rem", color: C.tealDark, fontWeight: 600, marginBottom: 16, width: "100%" }}
           >Thêm thành viên</button>
 
           {err && (
@@ -280,7 +280,7 @@ export default function HomePage() {
             <div style={{ textAlign: "center" }}>
               <button
                 onClick={loginGoogle}
-                style={{ background: C.fill, border: "none", boxShadow: SHADOW.card, borderRadius: 999, padding: "12px 22px", cursor: "pointer", fontSize: "0.875rem", color: C.tealDark, fontWeight: 600, whiteSpace: "nowrap" }}
+                style={{ background: C.fill, border: "none", borderRadius: 999, padding: "12px 22px", cursor: "pointer", fontSize: "0.875rem", color: C.tealDark, fontWeight: 600, whiteSpace: "nowrap" }}
               >
                 Đăng nhập với Google
               </button>
@@ -289,7 +289,7 @@ export default function HomePage() {
               </div>
             </div>
           ) : (
-            <div style={{ background: "#fff", boxShadow: SHADOW.card, borderRadius: 16, padding: 20 }}>
+            <div style={{ ...CARD_TONAL, borderRadius: 16, padding: 20 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                 <div style={{ fontWeight: 800, fontSize: "1rem" }}>Chuyến đi của tôi</div>
                 <button

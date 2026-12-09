@@ -5,9 +5,13 @@
   padding: 0;
 }
 
+:root {
+  --ctl: #edf5fa; /* nền ô nhập / nút sáng; thẻ xanh đổi nó thành trắng (xem lib/colors.js) */
+}
+
 html,
 body {
-  background: #f6fbfe; /* nền giấy ngả trời */
+  background: #ffffff; /* trang trắng: phong cách phẳng, thẻ nền xanh nhạt */
   color: #023047;      /* chữ Prussian Blue */
   font-family: var(--font-sans), system-ui, sans-serif;
 }
@@ -95,7 +99,6 @@ label:has(> .sr-only:focus-visible) {
   letter-spacing: 0;
   text-align: left;
   white-space: normal;
-  box-shadow: 0 6px 18px rgba(2, 48, 71, 0.25);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

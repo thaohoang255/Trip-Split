@@ -1,10 +1,10 @@
-import { Be_Vietnam_Pro } from "next/font/google";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 
-// Tự host font qua next/font: không gọi Google lúc tải trang, chữ không bị nhảy khi font về
-const beVietnam = Be_Vietnam_Pro({
+// Nunito: chữ bo tròn, có đủ bộ chữ tiếng Việt. Tự host font qua next/font: không gọi Google lúc tải trang, chữ không bị nhảy khi font về
+const nunito = Nunito({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800"],
+  // Nunito là font biến thiên (variable): một file chứa mọi độ đậm, không cần liệt kê weight
   variable: "--font-sans",
   display: "swap",
 });
@@ -16,7 +16,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className={beVietnam.variable}>
+    <html lang="vi" className={nunito.variable}>
       <body>{children}</body>
     </html>
   );

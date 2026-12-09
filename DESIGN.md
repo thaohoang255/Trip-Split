@@ -10,7 +10,7 @@ colors:
   get-text: "#0B6F88"
   teal: "#219EBC"
   sun: "#FFB703"
-  paper: "#F6FBFE"
+  paper: "#FFFFFF"
   fill: "#EDF5FA"
   selected: "#DCEEF3"
   line: "#D9E8F1"
@@ -18,36 +18,36 @@ colors:
   tag: "#FFEDC2"
 typography:
   display:
-    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "2rem"
     fontWeight: 800
     letterSpacing: "-0.5px"
   headline:
-    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "1.3125rem"
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "-0.3px"
   title:
-    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 800
   body:
-    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
   brand:
-    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "3px"
   amount-hero:
-    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 800
     lineHeight: 1.2
@@ -111,9 +111,13 @@ components:
     padding: "12px"
     height: "44px"
   card:
-    backgroundColor: "{colors.white}"
+    backgroundColor: "{colors.fill}"
     rounded: "{rounded.card}"
     padding: "16px"
+  control-in-card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
   notice:
     backgroundColor: "{colors.attention}"
     textColor: "{colors.ink}"
@@ -151,12 +155,13 @@ The palette is "Biển" (the sea): one deep navy for structure, one orange for a
 - **Owe text `#A84B00`** and **get text `#0B6F88`**: the money-direction pair for text ("trả thêm" / "nhận lại"), both passing 4.5:1. Selected chips use get text as their fill.
 - **Teal `#219EBC`**: bars, focus rings, and the see-through tints in Bảng chia. It is too light for text.
 - **Sun `#FFB703`**: the total in the header, the plane logo, fun-fact cards, help-step numbers, and the error-toast icon. This is where the sunny mood lives.
-- **Surfaces:** paper `#F6FBFE` (page), fill `#EDF5FA` (inputs, chips, tip boxes, repayment rows, light buttons), selected `#DCEEF3` (an active light button, text selection), line `#D9E8F1` (borders and dividers).
+- **Surfaces (flat, tonal):** paper `#FFFFFF` is the page. Fill `#EDF5FA` is every card (expense rows, "your part", receipt, stat tiles, the per-person table, recent trips, the create form, the desktop form panel), and also inputs, chips and light buttons that sit directly on the white page. Selected `#DCEEF3` marks repayment rows, an active light button and text selection. Line `#D9E8F1` is borders and dividers.
+- **The tonal rule:** a control inside a blue card turns white. In code, controls use `var(--ctl)` (blue by default) and cards spread `CARD_TONAL` (blue background, `--ctl` set to white), both from `lib/colors.js`. Popups and the phone bottom sheet stay white, with blue controls.
 - **Warm surfaces:** attention `#FFF3D6` (warnings, the bank-name reminder, the panel while editing) and tag `#FFEDC2` (the "CHI TRƯỚC" label, the second fun-fact card). They are the only warm surfaces on a cool page, so they mean "look here".
 
 ## Typography
 
-One family, **Be Vietnam Pro** (400 / 500 / 600 / 700 / 800), self-hosted with `next/font`, with full Vietnamese support. All sizes are in `rem` so they follow the reader's browser text size, and they render at the listed pixel sizes by default.
+One family, **Nunito**, a rounded variable font (weights 200–1000) with full Vietnamese support, self-hosted with `next/font`. Its rounded letter ends carry the playful, sunny mood; numbers stay crisp, and its tabular figures line up. All sizes are in `rem` so they follow the reader's browser text size, and they render at the listed pixel sizes by default.
 
 - **Display** 32px / 800: the home page headline only.
 - **Headline** 21px / 800: the trip name.
@@ -180,13 +185,17 @@ One family, **Be Vietnam Pro** (400 / 500 / 600 / 700 / 800), self-hosted with `
 
 ## Elevation & Depth
 
-The app uses light layering, not dramatic depth. All shadows are tinted navy, never black.
+Flat and tonal: no drop shadows. Depth comes from color steps, not light.
 
-- **Card:** `0 1px 3px rgba(2,48,71,.08)` (`SHADOW.card`). Used on list rows, cards and stat tiles.
-- **Floating panel:** `0 4px 16px rgba(2,48,71,.10)`. The desktop form panel.
-- **Primary floating button:** `0 6px 18px rgba(2,48,71,.22)`. The phone "Thêm khoản chi" button.
-- **Sheet:** `0 -8px 30px rgba(2,48,71,.18)`.
-- **Overlays:** navy at 45% (sheet), 55% (dialogs) and 72% (QR viewer).
+- **Page:** white. **Cards:** the blue fill. **Inside a card:** white controls. **Repayment rows:** selected blue.
+- **Allowed lines and rings** (these aren't shadows):
+  - the 1px divider under the tab bar
+  - the 2px orange outline on the expense being edited
+  - the 2px teal focus ring
+  - a 4px white ring around the phone's orange "Thêm khoản chi" button, separating it from content scrolling behind
+  - a 1px line around QR thumbnails
+  - a 1px inset line as the hover state on expense rows
+- **Overlays:** navy at 45% (sheet), 55% (dialogs) and 72% (QR viewer). Popups themselves have no shadow; the dim backdrop separates them.
 
 ## Shapes
 
@@ -223,11 +232,12 @@ Soft and tactile everywhere:
 **Do:**
 - Keep money readable first: deep orange and teal for amount text, tabular numbers, labels above every field.
 - Put playfulness in the details (sun yellow, plane, ticket and receipt edges, fun-fact emoji, casual copy), not in the data.
-- Add new colors to `lib/colors.js` with a role comment, and reuse `SHADOW.card` for cards.
+- Add new colors to `lib/colors.js` with a role comment. Make new cards with `CARD_TONAL`, and give controls inside them `var(--ctl)`.
 - Check new screens at 375px and at 1000px or wider, and keep phone and desktop edges aligned.
 
 **Don't:**
 - Use orange for anything except the main action, the active tab, or the expense being edited.
+- Add drop shadows. Separate things with the fill color, or a 1px line when color isn't enough.
 - Add new pale blue or cream shades. Use paper, fill, selected, line, attention and tag.
 - Use bright teal `#219EBC` or bright orange `#FB8500` for text, because they fail contrast.
 - Set text below 16px in any input, or make any control smaller than its 44px tap area.
