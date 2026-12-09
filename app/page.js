@@ -18,7 +18,7 @@ import { COLORS, CTL, CARD_TONAL } from "../lib/colors";
 // Bí danh cho bảng màu dùng chung (lib/colors.js). Không thêm mã màu mới ở đây.
 const C = {
   ink: COLORS.ink, teal: COLORS.action, tealDark: COLORS.ink, coral: COLORS.action,
-  sand: COLORS.tag, paper: COLORS.paper, line: COLORS.line, fill: COLORS.fill,
+  paper: COLORS.paper, line: COLORS.line, fill: COLORS.fill,
   attention: COLORS.attention, sun: COLORS.action,
   text2: COLORS.text2,
   tealText: COLORS.getText, orangeText: COLORS.oweText, // chữ "nhận lại" / "trả thêm"

@@ -45,7 +45,7 @@ label:has(> .sr-only:focus-visible) {
 }
 
 ::selection {
-  background: #fce9dc; /* COLORS.selected */
+  background: #fff3e0; /* COLORS.attention */
   color: #1c1b19;
 }
 

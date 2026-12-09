@@ -26,12 +26,9 @@ const C = {
   tealDark: COLORS.ink,
   coral: COLORS.action,      // chỉ nút hành động chính, tab đang chọn, khoản đang sửa (chữ trắng)
   accText: COLORS.actionText,// chữ cam trên nền cam nhạt
-  sand: COLORS.tag,
-  tagText: COLORS.tagText,
   paper: COLORS.paper,
   line: COLORS.line,
   fill: COLORS.fill,
-  selected: COLORS.selected,
   attention: COLORS.attention,
   sun: COLORS.action,        // máy bay ở logo
   warn: COLORS.warn,
@@ -695,7 +692,7 @@ export default function TripPage() {
   const menuItem = { width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "11px 12px", border: "none", background: "none", borderRadius: 10, color: C.ink, fontSize: "0.9375rem", fontWeight: 600, cursor: "pointer", textAlign: "left" };
   const shareBtn = (
     <button type="button" onClick={copyLink} aria-label={wide ? undefined : (copied ? "Đã copy link chuyến đi" : "Mời bạn: copy link chuyến đi")}
-      style={{ ...iconBtn, background: copied ? C.selected : C.fill, color: copied ? C.accText : C.ink }}>
+      style={{ ...iconBtn, background: C.fill, color: copied ? C.tealText : C.ink }}>
       {copied ? <Check size={19} weight="bold" aria-hidden="true" /> : <ShareNetwork size={19} weight="bold" aria-hidden="true" />}
       {wide && (copied ? "Đã copy link" : "Mời bạn")}
     </button>
@@ -930,7 +927,7 @@ export default function TripPage() {
         .entry:hover { box-shadow: inset 0 0 0 1px ${C.line} !important; }
         .entry:active { transform: scale(.99); }
         @media (prefers-reduced-motion: reduce) { .chip, .entry { transition: none; } .entry:active { transform: none; } }
-        .inp { width:100%; padding:12px 12px; border:none; border-radius:10px; background:var(--ctl); font-size:1rem; outline:none; box-shadow:0 0 0 0 rgba(33,158,188,0); transition: box-shadow .15s; }
+        .inp { width:100%; padding:12px 12px; border:none; border-radius:10px; background:var(--ctl); font-size:1rem; outline:none; box-shadow:0 0 0 0 transparent; transition: box-shadow .15s; }
         .inp:focus { box-shadow:0 0 0 2px ${C.teal}; }
         .donechk { width:40px; height:40px; border-radius:999px; background:${C.tealText}; display:grid; place-items:center; }
         .donechk path { stroke-dasharray:24; stroke-dashoffset:24; animation: drawchk .32s .08s cubic-bezier(.2,.8,.2,1) forwards; }
@@ -1191,20 +1188,20 @@ export default function TripPage() {
                 // Cả hàng là một nút: bấm để đổ khoản này lên form sửa
                 <button type="button" key={e.id} className="btn-reset entry" onClick={() => startEdit(e)} aria-current={isEditing || undefined}
                   aria-label={`Sửa ${isTransfer ? `${nameOf(e.payer_id)} trả nợ ${nameOf(e.participant_ids[0])}` : e.name}, ${fmt(vnd)}`}
-                  style={{ width: "100%", background: isTransfer ? C.selected : C.fill, boxShadow: isEditing ? `0 0 0 2px ${C.coral}` : "none", borderRadius: 12, padding: "12px 12px 12px 14px", marginBottom: 9, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+                  style={{ width: "100%", background: C.fill, boxShadow: isEditing ? `0 0 0 2px ${C.coral}` : "none", borderRadius: 12, padding: "12px 12px 12px 14px", marginBottom: 9, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                   <div style={{ minWidth: 0 }}>
                     {isTransfer ? (
                       <>
                         <div style={{ fontWeight: 600, fontSize: "0.9375rem", color: C.purple, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                           {nameOf(e.payer_id)} <ArrowRight size={14} weight="bold" aria-hidden="true" /> {nameOf(e.participant_ids[0])}
                         </div>
-                        <div style={{ fontSize: "0.84375rem", color: C.text2, marginTop: 3 }}>{e.name === "Chuyển tiền" ? "Trả nợ" : e.name}</div>
+                        <div style={{ fontSize: "0.84375rem", color: C.text2, marginTop: 3, display: "flex", alignItems: "center", gap: 4 }}><Check size={13} weight="bold" color={C.tealText} aria-hidden="true" />{e.name === "Chuyển tiền" ? "Trả nợ" : e.name}</div>
                       </>
                     ) : (
                       <>
                         <div style={{ fontWeight: 600, fontSize: "0.9375rem" }}>
                           {e.name}
-                          {e.prepaid && <span style={{ marginLeft: 8, fontSize: "0.6875rem", background: C.sand, color: C.tagText, padding: "2px 8px", borderRadius: 999, fontWeight: 700, whiteSpace: "nowrap" }}>CHI TRƯỚC</span>}
+                          {e.prepaid && <span style={{ marginLeft: 8, fontSize: "0.6875rem", background: "#fff", color: C.text2, boxShadow: `inset 0 0 0 1px ${C.line}`, padding: "2px 8px", borderRadius: 999, fontWeight: 700, whiteSpace: "nowrap" }}>CHI TRƯỚC</span>}
                         </div>
                         <div style={{ fontSize: "0.84375rem", color: C.text2, marginTop: 3 }}>
                           <b style={{ color: C.ink }}>{nameOf(e.payer_id)}</b> trả · chia {e.participant_ids.length === members.length ? "cả nhóm" : e.participant_ids.map(nameOf).join(", ")}
@@ -1455,7 +1452,7 @@ export default function TripPage() {
 
             <h2 style={sectionHead}>Chuyện bên lề</h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9 }}>
-              <div style={{ background: C.selected, color: C.ink, borderRadius: 12, padding: 14 }}>
+              <div style={{ background: C.fill, color: C.ink, borderRadius: 12, padding: 14 }}>
                 <div style={{ fontSize: "0.75rem", opacity: 0.75 }}>Đại gia của chuyến đi 👑</div>
                 <div style={{ fontWeight: 800, fontSize: "1.125rem", marginTop: 3 }}>{hasTopSpender ? topSpender.name : "—"}</div>
                 <div style={{ fontSize: "0.75rem", opacity: 0.8 }}>{hasTopSpender ? "ứng trước " + fmt(paidReal[topSpender.id]) : ""}</div>
@@ -1488,13 +1485,6 @@ export default function TripPage() {
           const expRows = newestFirst.filter((e) => e.type === "expense");
           const trfRows = newestFirst.filter((e) => e.type === "transfer");
 
-          // Xanh lá = đã trả / được nhận lại, đỏ = phải trả (cùng nghĩa với số dư ở trên)
-          const T = {
-            pos: "rgba(19,122,82,.16)", neg: "rgba(180,35,24,.13)",
-            pos2: "rgba(19,122,82,.08)", neg2: "rgba(180,35,24,.07)",
-            posStrong: "rgba(19,122,82,.26)", negStrong: "rgba(180,35,24,.22)",
-          };
-
           // Số ròng của 1 người ở 1 dòng = đã trả - phải chịu
           const netOf = (e, m) => {
             const vnd = toVND(e.amount, e.currency, rates);
@@ -1506,12 +1496,12 @@ export default function TripPage() {
             const k = Math.round(net / 1000);
             return k === 0 ? "0" : (k > 0 ? "+" : "−") + Math.abs(k).toLocaleString("vi-VN") + "k";
           };
-          const bgFor = (net, level) => {
-            const k = Math.round(net / 1000);
-            if (k === 0) return C.fill;
-            const set = level === "soft" ? [T.pos2, T.neg2] : level === "strong" ? [T.posStrong, T.negStrong] : [T.pos, T.neg];
-            return k > 0 ? set[0] : set[1];
-          };
+          // Như bảng tính: chữ đen, kẻ dòng mảnh, cột của bạn nền xám. Chỉ dòng Số dư có màu (xanh nhận lại, đỏ phải trả).
+          const cellFor = (m, last) => ({
+            background: m.id === meId ? C.fill : "transparent",
+            borderBottom: last ? "none" : `1px solid ${C.line}`,
+            borderRadius: 0,
+          });
 
           const stickyLeft = scrollMode ? { position: "sticky", left: 0, zIndex: 1 } : {};
           const itemCell = { padding: "7px 8px", borderRadius: 6, textAlign: "left", fontSize: "0.75rem", lineHeight: 1.35, ...stickyLeft };
@@ -1554,7 +1544,7 @@ export default function TripPage() {
             const defaultNote = e.name === "Chuyển tiền" || e.name === "Trả nợ";
             return (
               <tr key={e.id}>
-                <td style={{ ...itemCell, background: isT ? C.selected : C.fill, padding: 0 }}>
+                <td style={{ ...itemCell, background: C.fill, padding: 0 }}>
                   <button type="button" className="btn-reset" onClick={() => { setTab("expenses"); startEdit(e); }}
                     aria-label={`Sửa ${isT ? "khoản trả nợ" : e.name}`}
                     style={{ display: "block", width: "100%", padding: itemCell.padding, borderRadius: 6 }}>
@@ -1573,7 +1563,7 @@ export default function TripPage() {
                   const zero = Math.round(net / 1000) === 0;
                   return (
                     <td key={m.id}
-                      style={{ ...numCell, background: involved ? bgFor(net, isT ? "soft" : "normal") : C.fill, color: !involved || zero ? C.text2 : C.ink, fontWeight: involved && !zero ? 700 : 400 }}>
+                      style={{ ...numCell, ...cellFor(m), color: !involved || zero ? C.text2 : C.ink, fontWeight: involved && !zero ? 600 : 400 }}>
                       {involved ? signedK(net) : "—"}
                     </td>
                   );
@@ -1624,7 +1614,7 @@ export default function TripPage() {
                         <div style={subStyle}>phần phải chịu</div>
                       </td>
                       {orderedMembers.map((m) => (
-                        <td key={m.id} style={{ ...numCell, background: C.fill, color: C.ink, fontWeight: 700 }}>{fmtK(detail[m.id].shareExp)}</td>
+                        <td key={m.id} style={{ ...numCell, ...cellFor(m), color: C.ink, fontWeight: 600 }}>{fmtK(detail[m.id].shareExp)}</td>
                       ))}
                     </tr>
                     <tr>
@@ -1635,7 +1625,7 @@ export default function TripPage() {
                       {orderedMembers.map((m) => {
                         const net = balances[m.id].net;
                         return (
-                          <td key={m.id} style={{ ...numCell, background: bgFor(net, "strong"), color: Math.round(net / 1000) === 0 ? C.text2 : C.ink, fontWeight: 700 }}>
+                          <td key={m.id} style={{ ...numCell, ...cellFor(m, true), color: Math.round(net / 1000) === 0 ? C.text2 : net > 0 ? C.tealText : C.orangeText, fontWeight: 800 }}>
                             {signedK(net)}
                           </td>
                         );
@@ -1646,10 +1636,11 @@ export default function TripPage() {
               </div>
 
               <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: "0.75rem", color: C.text2, marginTop: 12 }}>
-                <span><i style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, marginRight: 6, background: "rgba(19,122,82,.55)" }}></i>Đã trả, được nhận lại</span>
-                <span><i style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, marginRight: 6, background: "rgba(180,35,24,.5)" }}></i>Phải trả</span>
-                <span>— Không liên quan</span>
-                {me && <span>Cột tô nền là của bạn</span>}
+                <span>+ đã trả, được nhận lại</span>
+                <span>− phải trả</span>
+                <span>— không liên quan</span>
+                <span>Số dư: <b style={{ color: C.tealText }}>xanh</b> được nhận lại, <b style={{ color: C.orangeText }}>đỏ</b> phải trả</span>
+                {me && <span>Cột nền xám là của bạn</span>}
               </div>
               <div style={{ fontSize: "0.75rem", color: C.text2, marginTop: 6 }}>
                 Số làm tròn đến nghìn đồng. Số chính xác xem ở Hóa đơn tất toán phía trên.
@@ -1714,7 +1705,7 @@ export default function TripPage() {
                 <div style={{ ...CARD_TONAL, borderRadius: 14, padding: "12px 14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                   <div style={{ fontSize: "2rem", fontWeight: 800, fontVariantNumeric: "tabular-nums", lineHeight: 1.15, whiteSpace: "nowrap" }}>{fmt(pay.amount)}</div>
                   <button type="button" onClick={copyAmount}
-                    style={{ border: "none", background: amtCopied ? C.selected : CTL, color: amtCopied ? C.accText : C.ink, borderRadius: 10, padding: "9px 12px", fontWeight: 700, fontSize: "0.84375rem", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
+                    style={{ border: "none", background: CTL, color: amtCopied ? C.tealText : C.ink, borderRadius: 10, padding: "9px 12px", fontWeight: 700, fontSize: "0.84375rem", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
                     {amtCopied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}{amtCopied ? "Đã copy" : "Copy số tiền"}
                   </button>
                 </div>
@@ -1725,7 +1716,7 @@ export default function TripPage() {
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                       <div style={{ fontSize: "1.125rem", fontWeight: 800, fontVariantNumeric: "tabular-nums", letterSpacing: 0.5, overflowWrap: "anywhere" }}>{bank.bank_account}</div>
                       <button type="button" onClick={() => copyAccount(bank.bank_account)}
-                        style={{ border: "none", background: accCopied ? C.selected : CTL, color: accCopied ? C.accText : C.ink, borderRadius: 10, padding: "9px 12px", fontWeight: 700, fontSize: "0.84375rem", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
+                        style={{ border: "none", background: CTL, color: accCopied ? C.tealText : C.ink, borderRadius: 10, padding: "9px 12px", fontWeight: 700, fontSize: "0.84375rem", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
                         {accCopied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}{accCopied ? "Đã copy" : "Copy số tài khoản"}
                       </button>
                     </div>
@@ -1851,7 +1842,7 @@ export default function TripPage() {
               {steps.map((sec, si) => (
                 <section key={sec.title} style={{ marginTop: 18 }}>
                   <h3 style={{ fontSize: "0.9375rem", fontWeight: 800, color: C.ink, display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                    <span aria-hidden="true" style={{ width: 22, height: 22, borderRadius: 999, background: C.selected, color: C.accText, fontSize: "0.75rem", fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{si + 1}</span>
+                    <span aria-hidden="true" style={{ width: 22, height: 22, borderRadius: 999, background: C.ink, color: "#fff", fontSize: "0.75rem", fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{si + 1}</span>
                     {sec.title}
                   </h3>
                   <ul style={{ listStyle: "none", display: "grid", gap: 6, paddingLeft: 30 }}>

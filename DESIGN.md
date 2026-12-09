@@ -12,18 +12,13 @@ colors:
   warn: "#F2A93B"
   paper: "#FFFFFF"
   fill: "#F4F4F1"
-  selected: "#FCE9DC"
   line: "#E4E3DE"
   done: "#E8F3EC"
   attention: "#FFF3E0"
-  tag: "#FCE9DC"
-  tag-text: "#8A3306"
   overlay-sheet: "rgba(28,27,25,.45)"
   overlay-dialog: "rgba(28,27,25,.55)"
   overlay-qr: "rgba(28,27,25,.72)"
   divider: "rgba(28,27,25,.1)"
-  legend-get: "rgba(19,122,82,.55)"
-  legend-owe: "rgba(180,35,24,.5)"
 typography:
   display:
     fontFamily: "Nunito, system-ui, sans-serif"
@@ -162,18 +157,20 @@ Phone-first: people open a trip from a link in a group chat. Desktop is a wider,
 
 ## Colors
 
+**Rule: 8 colours + 2 light backgrounds, one meaning each.** Greys for structure, orange only for actions, green/red only as money text, cream only for "needs attention", soft green only for "good news". A new colour needs a new meaning; reuse before adding.
+
 The palette is "Tangerine": warm greys for structure, **one** orange for action, red and green for money direction. Light-only. Every color is defined once in `lib/colors.js`; never write color codes directly in pages.
 
 - **Ink `#1C1B19`**: main text, dark selected chips, the toast, and the overlay behind popups (45% sheet, 55% dialogs, 72% QR viewer).
 - **Text secondary `#5E5D58`**: notes, labels, placeholders, inactive bottom-bar items. 6.6:1 on white, 6:1 on fill.
 - **Action `#C4470A`** with white text (4.9:1): **only** the main action. That means the + button, "Trả An" / "Trả" buttons, "Đánh dấu đã chuyển", Save buttons, the active desktop tab underline, and the expense being edited. Never decoration, never errors or debt.
-- **Action text `#A33A07`**: orange text for links and the active bottom-bar item (6.6:1 on white, 5.6:1 on selected).
-- **Owe `#B42318`** (red) and **get `#137A52`** (green): the money pair for amounts ("bạn cần chuyển", "được nhận lại", balances). Both pass 4.5:1 on fill. Bảng chia uses see-through tints of the same two.
+- **Action text `#A33A07`**: orange text for links and the active bottom-bar item (6.6:1 on white, 6:1 on fill).
+- **Owe `#B42318`** (red) and **get `#137A52`** (green): the money pair, used **only as text colour** for amounts ("bạn cần chuyển", "được nhận lại", balances). Both pass 4.5:1 on fill. No red or green fills: Bảng chia is spreadsheet-style (black numbers, thin row lines, your column on fill) and only its Số dư row is green/red.
 - **Warn `#F2A93B`**: only the warning icon on the dark error toast.
-- **Surfaces:** paper `#FFFFFF` is the page. Fill `#F4F4F1` is every card and the controls that sit directly on the page. Selected `#FCE9DC` (soft orange) marks repayment rows, your own row, the copied state and the first fun-fact card. Line `#E4E3DE` is borders and dividers.
+- **Surfaces:** paper `#FFFFFF` is the page. Fill `#F4F4F1` is every card and the controls that sit directly on the page. Your own row or column uses fill on white. Repayments, the copied state and fun facts use plain fill plus a green check where useful; there is no soft-orange surface. Line `#E4E3DE` is borders and dividers.
 - **The tonal rule:** a control inside a fill card turns white. Controls use `var(--ctl)`; cards spread `CARD_TONAL`, both from `lib/colors.js`. Popups and sheets are white with fill controls.
 - **Done `#E8F3EC`** (soft green): only the "Đã chuyển xong" card after marking a payment and the "Bạn đã cân bằng" card. Green text on it is 4.7:1, secondary text 5.8:1.
-- **Attention `#FFF3E0`**: the bank-name reminder, form errors, the panel while editing. **Tag `#FCE9DC` / tag text `#8A3306`**: the "CHI TRƯỚC" label.
+- **Attention `#FFF3E0`**: the bank-name reminder, form errors, the panel while editing. The "CHI TRƯỚC" tag is white with a line border and secondary text.
 
 ## Typography
 
@@ -227,7 +224,7 @@ Flat and tonal: no drop shadows.
 - **Bottom bar:** white with a top line; active item in action text with a filled icon; the center + is a 58px orange square.
 - **Chips (members):** fill; selected chips are ink with white text and a check (`aria-pressed`).
 - **Inputs:** fill, no border, 16px text, a 2px ink focus ring, label above.
-- **Expense row:** the whole row is a button; repayments use selected; the row being edited gets the orange outline.
+- **Expense row:** the whole row is a button; repayments use fill with a green check before "Trả nợ"; the row being edited gets the orange outline.
 - **Toasts:** ink. On phone they sit above the bottom bar. Errors add the warn icon and announce themselves.
 - **Dialogs:** `role="dialog"`, `aria-modal`, a visible title; focus handled by `components/ModalFocus.js`; Esc closes (except "Bạn là ai").
 
