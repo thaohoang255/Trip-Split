@@ -113,6 +113,15 @@ label:has(> .sr-only:focus-visible) {
   right: 0;
   transform: none;
 }
+/* "row": bong bóng canh theo cả hàng nút (hàng nút cần position: relative), dùng trên điện thoại */
+.tip-row {
+  position: static;
+}
+.tip-row .tip {
+  left: 0;
+  transform: none;
+  max-width: 100%;
+}
 .tip-light .tip {
   background: #fff;
   color: #023047;

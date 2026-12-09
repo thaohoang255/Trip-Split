@@ -544,9 +544,10 @@ export default function TripPage() {
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: C.paper, padding: 20 }}>
         <div style={{ textAlign: "center", maxWidth: 360 }}>
           <div style={{ fontWeight: 800, fontSize: "1.125rem", marginTop: 10 }}>Không tìm thấy chuyến đi</div>
-          <div style={{ fontSize: "0.84375rem", color: C.text2, marginTop: 8, lineHeight: 1.6 }}>
-            Link có thể bị thiếu ký tự khi copy. Kiểm tra lại link trong group chat, hoặc về <Link href="/" style={{ color: C.tealDark }}>trang chủ</Link> tạo chuyến mới.
+          <div style={{ fontSize: "0.9375rem", color: C.text2, marginTop: 8, lineHeight: 1.6 }}>
+            Link có thể bị thiếu ký tự khi copy. Kiểm tra lại link trong group chat, hoặc về trang chủ tạo chuyến mới.
           </div>
+          <Link href="/" style={{ display: "inline-block", marginTop: 18, background: C.ink, color: "#fff", borderRadius: 10, padding: "12px 20px", fontWeight: 700, fontSize: "0.9375rem", textDecoration: "none" }}>Về trang chủ</Link>
         </div>
       </div>
     );
@@ -567,23 +568,23 @@ export default function TripPage() {
   const tipTone = wide ? undefined : "light";
   const headerButtons = (
     <>
-      <Tip tone={tipTone} align={wide ? "center" : "start"} text="Copy link chuyến đi để gửi vào group chat. Ai có link đều xem và nhập khoản chi được, không cần tài khoản.">
+      <Tip tone={tipTone} align={wide ? "center" : "row"} text="Copy link chuyến đi để gửi vào group chat. Ai có link đều xem và nhập khoản chi được, không cần tài khoản.">
         <button onClick={copyLink} style={pill(copied)}>
           {copied && doneMark}{copied ? "Đã copy" : "Mời bạn"}
         </button>
       </Tip>
-      <Tip tone={tipTone} text="Đổi tên chuyến, thêm hoặc sửa tên thành viên, chọn bạn là ai, và chỉnh tỉ giá ngoại tệ.">
+      <Tip tone={tipTone} align={wide ? "center" : "row"} text="Đổi tên chuyến, thêm hoặc sửa tên thành viên, chọn bạn là ai, và chỉnh tỉ giá ngoại tệ.">
         <button onClick={openSettings} style={pill(false)}>Cài đặt</button>
       </Tip>
       {/* Lưu chuyến vào tài khoản Google, để mở lại từ trang chủ trên máy khác */}
-      <Tip tone={tipTone} align="end" text={saved
+      <Tip tone={tipTone} align={wide ? "end" : "row"} text={saved
         ? "Chuyến này đã nằm trong tài khoản Google của bạn, mở lại được từ trang chủ trên mọi máy. Bấm lần nữa để bỏ lưu."
         : "Đăng nhập Google để lưu chuyến vào tài khoản, rồi mở lại từ trang chủ trên máy khác. Không bắt buộc."}>
         <button onClick={toggleSave} style={pill(saved)}>
           {saved && doneMark}{saved ? "Đã lưu" : "Lưu chuyến đi"}
         </button>
       </Tip>
-      <Tip tone={tipTone} align="end" text="Hướng dẫn dùng app: nhập khoản chi, trả nợ, xem ai chuyển cho ai và ý nghĩa từng nút.">
+      <Tip tone={tipTone} align={wide ? "end" : "row"} text="Hướng dẫn dùng app: nhập khoản chi, trả nợ, xem ai chuyển cho ai và ý nghĩa từng nút.">
         <button onClick={() => setHelpOpen(true)} style={pill(false)}>Trợ giúp</button>
       </Tip>
     </>
@@ -760,7 +761,7 @@ export default function TripPage() {
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20 }}>
                 <div style={{ minWidth: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6 }}>
-                  <h1 style={{ fontSize: "1.375rem", fontWeight: 800, letterSpacing: -0.3, lineHeight: 1.2, overflowWrap: "anywhere" }}>{trip.name}</h1>
+                  <h1 title={trip.name} style={{ fontSize: "1.375rem", fontWeight: 800, letterSpacing: -0.3, lineHeight: 1.2, overflowWrap: "anywhere", display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden" }}>{trip.name}</h1>
                   <div style={{ fontSize: "0.84375rem", opacity: 0.85 }}>
                     {members.length} người · {me
                       ? <>bạn là <b>{me.name}</b></>
@@ -783,7 +784,7 @@ export default function TripPage() {
                     </svg>
                     <span style={BRAND_TEXT}>TripSplit</span>
                   </Link>
-                  <h1 style={{ fontSize: "1.375rem", fontWeight: 800, letterSpacing: -0.3, lineHeight: 1.2, marginTop: 4, overflowWrap: "anywhere" }}>{trip.name}</h1>
+                  <h1 title={trip.name} style={{ fontSize: "1.375rem", fontWeight: 800, letterSpacing: -0.3, lineHeight: 1.2, marginTop: 4, overflowWrap: "anywhere", display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden" }}>{trip.name}</h1>
                   <div style={{ fontSize: "0.84375rem", opacity: 0.85, marginTop: 3 }}>
                     {members.length} người · {me
                       ? <>bạn là <b>{me.name}</b></>
@@ -796,7 +797,7 @@ export default function TripPage() {
                   <div style={{ fontSize: "1.125rem", fontWeight: 800, marginTop: 2, color: C.sun, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{fmt(totalVND)}</div>
                 </div>
               </div>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 12 }}>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 12, position: "relative" }}>
                 {headerButtons}
               </div>
             </>
@@ -857,8 +858,8 @@ export default function TripPage() {
               {!editingItin && trip.itinerary_url && (
                 <>
                   <a href={trip.itinerary_url} target="_blank" rel="noopener noreferrer"
-                    style={{ flex: 1, minWidth: 120, color: C.tealDark, fontWeight: 600, fontSize: "0.9375rem", textDecoration: "none" }}>
-                    Xem lịch trình chuyến đi →
+                    style={{ flex: 1, minWidth: 120, color: C.tealDark, fontWeight: 600, fontSize: "0.9375rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    Xem lịch trình chuyến đi <ArrowRight size={16} weight="bold" aria-hidden="true" />
                   </a>
                   <button onClick={() => { setItinInput(trip.itinerary_url); setEditingItin(true); }}
                     style={{ border: "none", background: "none", color: C.text2, fontSize: "0.84375rem", padding: "8px 4px", cursor: "pointer" }}>Sửa link</button>
@@ -1069,7 +1070,7 @@ export default function TripPage() {
             <h2 style={sectionHead}>Hóa đơn tất toán</h2>
             <div className="receipt" style={{ padding: "18px 14px 14px" }}>
               {transactions.length === 0 ? (
-                <div style={{ textAlign: "center", color: C.text2, fontSize: "0.9375rem" }}>Cả nhóm đã cân bằng, không ai nợ ai.</div>
+                <div style={{ textAlign: "center", color: C.text2, fontSize: "0.9375rem" }}>{entries.length === 0 ? "Chưa có khoản chi nào để tất toán." : "Cả nhóm đã cân bằng, không ai nợ ai."}</div>
               ) : (
                 transactions.map((t, i) => {
                   const mineRow = meId && (t.fromId === meId || t.toId === meId);
