@@ -1,21 +1,28 @@
 ---
 name: TripSplit
-description: Chia tiền du lịch nhóm qua một link chung. Một sổ chi tiêu chung, vui vẻ và rõ ràng.
+description: Chia tiền du lịch nhóm qua một link chung. Mở link là biết ngay mình nợ ai bao nhiêu, bấm Trả là chuyển.
 colors:
-  ink: "#023047"
-  text-secondary: "#56656E"
+  ink: "#1C1B19"
+  text-secondary: "#5E5D58"
   white: "#FFFFFF"
-  action: "#FB8500"
-  owe-text: "#A84B00"
-  get-text: "#0B6F88"
-  teal: "#219EBC"
-  sun: "#FFB703"
+  action: "#C4470A"
+  action-text: "#A33A07"
+  owe-text: "#B42318"
+  get-text: "#137A52"
+  warn: "#F2A93B"
   paper: "#FFFFFF"
-  fill: "#EDF5FA"
-  selected: "#DCEEF3"
-  line: "#D9E8F1"
-  attention: "#FFF3D6"
-  tag: "#FFEDC2"
+  fill: "#F4F4F1"
+  selected: "#FCE9DC"
+  line: "#E4E3DE"
+  attention: "#FFF3E0"
+  tag: "#FCE9DC"
+  tag-text: "#8A3306"
+  overlay-sheet: "rgba(28,27,25,.45)"
+  overlay-dialog: "rgba(28,27,25,.55)"
+  overlay-qr: "rgba(28,27,25,.72)"
+  divider: "rgba(28,27,25,.1)"
+  legend-get: "rgba(19,122,82,.55)"
+  legend-owe: "rgba(180,35,24,.5)"
 typography:
   display:
     fontFamily: "Nunito, system-ui, sans-serif"
@@ -75,7 +82,7 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.action}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.white}"
     rounded: "{rounded.md}"
     padding: "12px"
   button-secondary:
@@ -88,27 +95,23 @@ components:
     textColor: "{colors.white}"
     rounded: "{rounded.md}"
     padding: "11px 16px"
-  pill-on-dark:
-    backgroundColor: "rgba(255,255,255,.15)"
-    textColor: "{colors.white}"
-    rounded: "{rounded.pill}"
-    padding: "8px 9px"
-  pill-on-light:
+  icon-button:
     backgroundColor: "{colors.fill}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "7px 12px"
-  pill-on-light-active:
-    backgroundColor: "{colors.selected}"
-    textColor: "{colors.get-text}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.lg}"
+    height: "40px"
+  add-button:
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.white}"
+    rounded: "18px"
+    size: "58px"
   chip:
     backgroundColor: "{colors.fill}"
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
     padding: "8px 14px"
   chip-selected:
-    backgroundColor: "{colors.get-text}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.white}"
     rounded: "{rounded.pill}"
   input:
@@ -132,8 +135,11 @@ components:
     rounded: "{rounded.md}"
     padding: "9px 12px"
   header:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.white}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+  bottom-bar:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.text-secondary}"
   toast:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.white}"
@@ -145,116 +151,96 @@ components:
 
 ## Overview
 
-**Creative north star: The Travel Ledger.** TripSplit is the shared notebook a group keeps on a trip: who paid for what, who owes whom, and how to settle up with as few bank transfers as possible. Like a good ledger, every screen puts clarity and trust first, because money between friends is sensitive.
+**Creative north star: Your part first.** Most people open a trip link with one question: "how much do I owe, and to whom?" The answer sits at the top of the first screen, with a button that opens the QR code and the exact amount. Everything else (the expense list, who pays whom, the per-item table) comes after.
 
-**Mood: playful, sunny, social.** The ledger belongs to a holiday, not an office. Personality comes from sunny yellow highlights, the plane logo, ticket and receipt details (the torn total stub, the zig-zag receipt edge), emoji in the fun facts, and warm, casual Vietnamese copy ("Đi chơi cứ vui, tiền nong để app tính"). It never comes at the cost of reading a number correctly.
+**Mood: warm, calm, obvious.** A friendly money app, not a bank dashboard and not a toy. Personality lives in small details: the orange plane logo, the zig-zag receipt edge, the "Chuyện bên lề" cards, casual Vietnamese copy ("Đi chơi cứ vui, tiền nong để app tính"). It never costs a number its readability.
 
-The app is phone-first: people open a trip from a link in a group chat. Desktop is a wider, two-column version of the same ledger, not a different product.
+Phone-first: people open a trip from a link in a group chat. Desktop is a wider, two-column version of the same screens, not a different product.
 
 **Anti-references:** a bank dashboard (cold, dense, intimidating) and a generic AI SaaS page (purple gradients, glassy cards, everything centered).
 
 ## Colors
 
-The palette is "Biển" (the sea): one deep navy for structure, one orange for action, teal and deep orange for money direction, and sunny yellow for highlights. It is light-only. Every color is defined once in `lib/colors.js`. Do not write color codes directly in pages.
+The palette is "Tangerine": warm greys for structure, **one** orange for action, red and green for money direction. Light-only. Every color is defined once in `lib/colors.js`; never write color codes directly in pages.
 
-- **Ink `#023047`** (Prussian navy): main text, the header, the dark toast, and the overlay behind every popup (45–72% opacity).
-- **Text secondary `#56656E`**: notes, labels, and placeholders. Passes 4.5:1 on white and on fill.
-- **Action `#FB8500`** (UT Orange): **only** the primary button on each screen, the active tab underline, and the expense being edited. Never use it for errors, decoration, or debt.
-- **Owe text `#A84B00`** and **get text `#0B6F88`**: the money-direction pair for text ("trả thêm" / "nhận lại"), both passing 4.5:1. Selected chips use get text as their fill.
-- **Teal `#219EBC`**: bars, focus rings, and the see-through tints in Bảng chia. It is too light for text.
-- **Sun `#FFB703`**: the total in the header, the plane logo, fun-fact cards, help-step numbers, and the error-toast icon. This is where the sunny mood lives.
-- **Surfaces (flat, tonal):** paper `#FFFFFF` is the page. Fill `#EDF5FA` is every card (expense rows, "your part", receipt, stat tiles, the per-person table, recent trips, the create form, the desktop form panel), and also inputs, chips and light buttons that sit directly on the white page. Selected `#DCEEF3` marks repayment rows, an active light button and text selection. Line `#D9E8F1` is borders and dividers.
-- **The tonal rule:** a control inside a blue card turns white. In code, controls use `var(--ctl)` (blue by default) and cards spread `CARD_TONAL` (blue background, `--ctl` set to white), both from `lib/colors.js`. Popups and the phone bottom sheet stay white, with blue controls.
-- **Warm surfaces:** attention `#FFF3D6` (warnings, the bank-name reminder, the panel while editing) and tag `#FFEDC2` (the "CHI TRƯỚC" label, the second fun-fact card). They are the only warm surfaces on a cool page, so they mean "look here".
+- **Ink `#1C1B19`**: main text, dark selected chips, the toast, and the overlay behind popups (45% sheet, 55% dialogs, 72% QR viewer).
+- **Text secondary `#5E5D58`**: notes, labels, placeholders, inactive bottom-bar items. 6.6:1 on white, 6:1 on fill.
+- **Action `#C4470A`** with white text (4.9:1): **only** the main action. That means the + button, "Trả An" / "Trả" buttons, "Mình đã chuyển xong", Save buttons, the active desktop tab underline, and the expense being edited. Never decoration, never errors or debt.
+- **Action text `#A33A07`**: orange text for links and the active bottom-bar item (6.6:1 on white, 5.6:1 on selected).
+- **Owe `#B42318`** (red) and **get `#137A52`** (green): the money pair for amounts ("bạn cần chuyển", "được nhận lại", balances). Both pass 4.5:1 on fill. Bảng chia uses see-through tints of the same two.
+- **Warn `#F2A93B`**: only the warning icon on the dark error toast.
+- **Surfaces:** paper `#FFFFFF` is the page. Fill `#F4F4F1` is every card and the controls that sit directly on the page. Selected `#FCE9DC` (soft orange) marks repayment rows, your own row, the copied state and the first fun-fact card. Line `#E4E3DE` is borders and dividers.
+- **The tonal rule:** a control inside a fill card turns white. Controls use `var(--ctl)`; cards spread `CARD_TONAL`, both from `lib/colors.js`. Popups and sheets are white with fill controls.
+- **Attention `#FFF3E0`**: the bank-name reminder, form errors, the panel while editing. **Tag `#FCE9DC` / tag text `#8A3306`**: the "CHI TRƯỚC" label.
 
 ## Typography
 
-One family, **Nunito**, a rounded variable font (weights 200–1000) with full Vietnamese support, self-hosted with `next/font`. Its rounded letter ends carry the playful, sunny mood; numbers stay crisp, and its tabular figures line up. All sizes are in `rem` so they follow the reader's browser text size, and they render at the listed pixel sizes by default.
-
-Eight sizes, each with one job. Every step is clearly bigger than the one below, so headings, main text, secondary text and notes sort themselves at a glance. Don't add sizes in between; pick the role instead.
+One family, **Nunito**, a rounded variable font with full Vietnamese support, self-hosted with `next/font`. All sizes are in `rem`.
 
 | Role | Size | Used for |
 |---|---|---|
-| Display | 32px / 800 | the home page headline only |
-| Headline | 22px / 800 | the trip name, the header total on desktop, the "your part" total |
-| Title | 18px / 800 | section and popup headings, key amounts (receipt, stat values, phone header total) |
-| Input | 16px | every text field, because smaller text makes iPhone Safari zoom in |
-| Body | 15px | list rows and their amounts, tabs, main buttons, help and dialog text, empty states |
-| Meta | 13.5px | secondary lines under a row, field labels, chips, small buttons |
-| Caption | 12px | notes, table headers, tooltips, fun-fact labels, the four header buttons (bold, so all four fit on one row of a 360px phone) |
-| Caps | 11px / 700 | short spaced capital labels only: "TỔNG CHI", "CHI TRƯỚC", list section labels |
+| Display | 32px / 800 | the home headline, the "your part" amount, the amount on the pay screen |
+| Headline | 22px / 800 | the trip name |
+| Title | 18px / 800 | section and popup headings, key amounts in rows |
+| Input | 16px | every text field (smaller makes iPhone Safari zoom) |
+| Body | 15px | list rows, tabs, main buttons, dialog text, empty states |
+| Meta | 13.5px | secondary lines, field labels, chips, small buttons |
+| Caption | 12px | notes, table headers, tooltips, bottom-bar labels |
+| Caps | 11px / 700 | short spaced capital labels only: "CHI TRƯỚC", Bảng chia section labels |
 
-- **Brand** 12px / 600, uppercase, 3px letter spacing, 75% opacity: "TRIPSPLIT", always paired with the yellow plane.
-- **Amounts** use tabular numbers (`font-variant-numeric: tabular-nums`), so columns of money line up.
+- **Brand** 12px / 600, uppercase, 3px letter spacing, secondary text color: "TRIPSPLIT", always with the orange plane.
+- **Amounts** use tabular numbers.
 
 ## Layout
 
-- **Phone (under 900px):** one column, 640px maximum (608px of content) with a 16px gutter. Expenses come first under a compact header. A fixed orange "Thêm khoản chi" button sits at the bottom and opens a bottom sheet. The tab bar spans the full width and stays pinned.
-- **Desktop (900px and up):** 1040px maximum (1008px of content). The header, tabs, divider line and content share exactly the same left and right edges.
-  - **Header:** "TRIPSPLIT" centered on its own row, then the trip name at the left edge and the total at the right edge.
-  - **Buttons:** the four trip buttons move to the right end of the tab bar.
-  - **Sổ chi tiêu:** the list and an always-open form side by side (1.35 : 1).
-  - **Tổng kết:** two equal columns. The left holds what to act on (your part, receipt, QR codes); the right holds the background (overview, per-person table, fun facts).
-  - **Bảng chia:** the expense-name column is 220px wide.
-- **Rhythm:** 6–9px inside groups, 12px between fields, 26px above section headings, 24–28px between desktop columns.
-- **Tap targets:** every button and link has an invisible tap area of at least 44×44px (in `globals.css`), even when it looks smaller.
+Two screens, the same on phone and desktop:
+
+- **Chuyến đi** (home of a trip): the your-part card first (owe: red total + one row per person with an orange "Trả {name}" button; receive: green total + QR status; balanced; or "choose who you are"). Then first-run tips, the itinerary link, and "Khoản chi" with the total and the expense list.
+- **Ai trả ai**: the settlement receipt with your own rows first ("Trả" in orange on your rows, "Mở QR" on others'), "Đã chuyển" (recorded repayments, ticked green), QR codes for receivers, overview stats, the per-person table, fun facts, and "Bảng chia từng khoản" as a closed disclosure at the bottom.
+
+- **Phone (under 900px):** one column, 640px max with a 16px gutter. A light header: plane + TRIPSPLIT, trip name, "N người · bạn là X", then a share button and a ··· menu (Cài đặt, Lưu chuyến đi, Trợ giúp). A fixed **bottom bar**: Chuyến đi · big orange + · Ai trả ai. + opens the add-expense bottom sheet.
+- **Desktop (900px and up):** 1040px max. Same light header (share button reads "Mời bạn"), then two tabs "Chuyến đi / Ai trả ai" with a 1px divider. Chuyến đi: list on the left, the always-open form on the right (1.35 : 1). Ai trả ai: two equal columns (act on the left, background on the right), Bảng chia full width below.
+- **Pay screen:** a bottom sheet on phone, a centered dialog on desktop. Title "Chuyển cho {name}", the amount at 32px with "Copy số tiền", the QR image with "Lưu ảnh QR" (or a no-QR message asking for the account number in the group chat), the bank-name reminder, and the orange "Mình đã chuyển xong", which records a VND repayment and reloads.
+- **Rhythm:** 6–9px inside groups, 12px between fields, 24–26px above section headings.
+- **Tap targets:** at least 44×44px everywhere (invisible tap area in `globals.css`).
 
 ## Elevation & Depth
 
-Flat and tonal: no drop shadows. Depth comes from color steps, not light.
+Flat and tonal: no drop shadows.
 
-- **Page:** white. **Cards:** the blue fill. **Inside a card:** white controls. **Repayment rows:** selected blue.
-- **Allowed lines and rings** (these aren't shadows):
-  - the 1px divider under the tab bar
-  - the 2px orange outline on the expense being edited
-  - the 2px teal focus ring
-  - a 4px white ring around the phone's orange "Thêm khoản chi" button, separating it from content scrolling behind
-  - a 1px line around QR thumbnails
-  - a 1px inset line as the hover state on expense rows
-- **Overlays:** navy at 45% (sheet), 55% (dialogs) and 72% (QR viewer). Popups themselves have no shadow; the dim backdrop separates them.
+- **Allowed lines and rings:** the 1px divider under desktop tabs and above the phone bottom bar, the 1px ring around the ··· menu, the 2px orange outline on the expense being edited, the 2px ink focus ring, 1px lines around QR images, the 1px inset hover line on expense rows.
+- **Overlays:** ink at 45% (sheets), 55% (dialogs), 72% (QR viewer).
 
 ## Shapes
 
-Soft and tactile everywhere:
-- **Pills (999px):** chips, the header and tab-bar buttons, tags.
-- **10px:** inputs and standard buttons.
-- **12px:** list rows and stat tiles.
-- **14px:** cards.
-- **18px:** dialogs and the top of the bottom sheet.
-
-**Ticket motifs (signature details, keep them):**
-- **Torn stub:** a striped dashed line beside the total on phones. It's drawn as a background, not a border, because iPhone Safari drops thin dashed borders.
-- **Receipt edge:** a zig-zag top on the settlement receipt.
+- **Pills (999px):** chips, tags.
+- **10px:** inputs and standard buttons. **12px:** list rows, stat tiles, header icon buttons. **14px:** cards. **18px:** dialogs, sheet tops, the + button.
+- **Receipt edge:** a zig-zag top on the settlement receipt (keep it).
 
 ## Components
 
-- **Buttons:**
-  - **Primary:** orange with navy text. One per screen region.
-  - **Secondary:** fill with navy text.
-  - **Dark:** navy with white text, used for "Quét QR" and confirm-delete.
-  - **Disabled or saving:** fill with secondary text, never a stray grey.
-- **Header pills:** see-through white on navy (phone). Fill-blue pills on the light tab bar (desktop), with an active state in "selected" plus a teal check.
-- **Chips (members):** fill. Selected chips use get-text with white text and a check icon. They are real buttons with `aria-pressed`.
-- **Inputs:** fill, no border, 44px tall, 16px text, a 2px teal focus ring. The label always sits above the field.
-- **List row (expense):** a white card, and the whole row is a button. Repayments use the fill background. The row being edited gets a 2px orange outline.
-- **Your-part card:** the top border is deep owe-orange (you pay) or get-teal (you receive). The amount is 24px / 800, followed by one row per transfer with "Quét QR".
-- **Receipt:** a zig-zag top edge, rows of "payer → receiver / amount", and your own rows tinted with fill.
-- **Toasts:** always navy. Errors add a yellow warning icon and announce themselves to screen readers.
-- **Dialogs:** each one is marked as a dialog for screen readers, with a visible title. Focus moves inside on open, stays inside while open, and returns on close (`components/ModalFocus.js`). Esc closes them, except "Bạn là ai", which needs a choice.
-- **Hover explanations (`components/Tip.js`):** appear on hover after a short delay, and on keyboard focus. Navy bubbles on light surfaces, white on the navy header.
+- **Buttons:** primary orange with white text (one per region); secondary fill with ink text; disabled/saving fill with secondary text.
+- **Header icon buttons:** 40px fill squares with 12px corners. Share turns soft orange with a check when copied.
+- **··· menu:** white, 1px line ring, `role="menu"`; focus moves to the first item on open and back to the button on Esc.
+- **Bottom bar:** white with a top line; active item in action text with a filled icon; the center + is a 58px orange square.
+- **Chips (members):** fill; selected chips are ink with white text and a check (`aria-pressed`).
+- **Inputs:** fill, no border, 16px text, a 2px ink focus ring, label above.
+- **Expense row:** the whole row is a button; repayments use selected; the row being edited gets the orange outline.
+- **Toasts:** ink. On phone they sit above the bottom bar. Errors add the warn icon and announce themselves.
+- **Dialogs:** `role="dialog"`, `aria-modal`, a visible title; focus handled by `components/ModalFocus.js`; Esc closes (except "Bạn là ai").
 
 ## Do's and Don'ts
 
 **Do:**
-- Keep money readable first: deep orange and teal for amount text, tabular numbers, labels above every field.
-- Put playfulness in the details (sun yellow, plane, ticket and receipt edges, fun-fact emoji, casual copy), not in the data.
-- Add new colors to `lib/colors.js` with a role comment. Make new cards with `CARD_TONAL`, and give controls inside them `var(--ctl)`.
-- Check new screens at 375px and at 1000px or wider, and keep phone and desktop edges aligned.
+- Answer "how much do I owe, to whom" before anything else on the first screen.
+- Keep money readable: red/green amount text, tabular numbers, labels above fields.
+- Always show the bank-name reminder next to a QR or an amount to transfer.
+- Add new colors to `lib/colors.js` with a role comment; make cards with `CARD_TONAL`.
+- Check new screens at 360/375px and 1280px.
 
 **Don't:**
-- Use orange for anything except the main action, the active tab, or the expense being edited.
-- Add drop shadows. Separate things with the fill color, or a 1px line when color isn't enough.
-- Add new pale blue or cream shades. Use paper, fill, selected, line, attention and tag.
-- Use bright teal `#219EBC` or bright orange `#FB8500` for text, because they fail contrast.
-- Set text below 16px in any input, or make any control smaller than its 44px tap area.
-- Build a popup without `role="dialog"`, `aria-modal` and a title, because focus management depends on them.
+- Use orange for anything except the main action, the + button, Trả buttons, the active desktop tab, or the expense being edited.
+- Add a second accent color, drop shadows, or new grey/cream shades.
+- Put orange text on the orange-tinted fill other than action text `#A33A07`.
+- Set input text below 16px or make a control smaller than its 44px tap area.
+- Build a popup without `role="dialog"`, `aria-modal` and a title.

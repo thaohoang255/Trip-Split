@@ -17,9 +17,9 @@ import { COLORS, CTL, CARD_TONAL } from "../lib/colors";
 // Bảng màu "Biển": Sky Blue - Blue Green - Prussian Blue - Selective Yellow - UT Orange
 // Bí danh cho bảng màu dùng chung (lib/colors.js). Không thêm mã màu mới ở đây.
 const C = {
-  ink: COLORS.ink, teal: COLORS.teal, tealDark: COLORS.ink, coral: COLORS.action,
+  ink: COLORS.ink, teal: COLORS.action, tealDark: COLORS.ink, coral: COLORS.action,
   sand: COLORS.tag, paper: COLORS.paper, line: COLORS.line, fill: COLORS.fill,
-  attention: COLORS.attention, sun: COLORS.sun,
+  attention: COLORS.attention, sun: COLORS.action,
   text2: COLORS.text2,
   tealText: COLORS.getText, orangeText: COLORS.oweText, // chữ "nhận lại" / "trả thêm"
 };
@@ -163,20 +163,20 @@ export default function HomePage() {
   return (
     <div style={{ minHeight: "100vh", background: C.paper }}>
       {/* Hero */}
-      <div style={{ background: C.tealDark, color: "#fff", padding: recent.length > 0 ? "28px 20px 24px" : "44px 20px 36px", textAlign: "center" }}>
+      <div style={{ background: C.paper, color: C.ink, padding: recent.length > 0 ? "28px 20px 8px" : "44px 20px 16px", textAlign: "center" }}>
         {/* Logo: máy bay vàng + chữ TRIPSPLIT, cùng kiểu với header trang chuyến đi.
             marginRight -3 bù khoảng giãn chữ thừa sau chữ cuối để cụm logo canh giữa đúng. */}
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 7 }}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill={C.sun} style={{ transform: "rotate(45deg)" }} aria-hidden="true">
             <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
           </svg>
-          <span style={{ fontSize: "0.75rem", letterSpacing: 3, opacity: 0.75, fontWeight: 600, marginRight: -3 }}>TRIPSPLIT</span>
+          <span style={{ fontSize: "0.75rem", letterSpacing: 3, color: C.text2, fontWeight: 600, marginRight: -3 }}>TRIPSPLIT</span>
         </div>
         <h1 style={{ fontSize: "2rem", fontWeight: 800, letterSpacing: -0.5, marginTop: 6 }}>
           Đi chơi cứ vui,<br />tiền nong để app tính
         </h1>
         {recent.length === 0 && (
-          <div style={{ fontSize: "0.9375rem", opacity: 0.85, marginTop: 10, maxWidth: 420, margin: "10px auto 0" }}>
+          <div style={{ fontSize: "0.9375rem", color: C.text2, marginTop: 10, maxWidth: 420, margin: "10px auto 0" }}>
             Cả nhóm cùng nhập khoản chi qua một link chung. Cuối chuyến, app tính ai chuyển cho ai bao nhiêu.
           </div>
         )}

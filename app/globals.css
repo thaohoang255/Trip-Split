@@ -6,13 +6,13 @@
 }
 
 :root {
-  --ctl: #edf5fa; /* nền ô nhập / nút sáng; thẻ xanh đổi nó thành trắng (xem lib/colors.js) */
+  --ctl: #f4f4f1; /* nền ô nhập / nút sáng; thẻ nền fill đổi nó thành trắng (xem lib/colors.js) */
 }
 
 html,
 body {
-  background: #ffffff; /* trang trắng: phong cách phẳng, thẻ nền xanh nhạt */
-  color: #023047;      /* chữ Prussian Blue */
+  background: #ffffff; /* trang trắng: phong cách phẳng, thẻ nền xám ấm */
+  color: #1c1b19;      /* chữ chính (COLORS.ink) */
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
@@ -22,31 +22,31 @@ select {
   font-family: inherit;
 }
 
-/* Viền focus khi dùng bàn phím: cùng màu Blue Green với viền ô nhập */
+/* Viền focus khi dùng bàn phím: màu chữ chính, cùng màu viền ô nhập */
 :focus-visible {
-  outline: 2px solid #219ebc;
+  outline: 2px solid #1c1b19;
   outline-offset: 2px;
 }
 input:focus-visible,
 select:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #219ebc;
+  box-shadow: 0 0 0 2px #1c1b19;
 }
 /* Nút chọn ảnh QR là <label> bọc input ẩn: input được focus thì viền hiện trên label */
 label:has(> .sr-only:focus-visible) {
-  outline: 2px solid #219ebc;
+  outline: 2px solid #1c1b19;
   outline-offset: 2px;
 }
 
 /* Chữ gợi ý trong ô nhập: màu mặc định của trình duyệt chỉ đạt ~4.2:1 trên nền ô xanh nhạt */
 ::placeholder {
-  color: #56656e;
+  color: #5e5d58;
   opacity: 1;
 }
 
 ::selection {
-  background: #dceef3; /* COLORS.selected */
-  color: #023047;
+  background: #fce9dc; /* COLORS.selected */
+  color: #1c1b19;
 }
 
 /* Ẩn khỏi mắt nhưng vẫn bấm được bằng bàn phím và trình đọc màn hình */
@@ -91,7 +91,7 @@ label:has(> .sr-only:focus-visible) {
   max-width: min(250px, calc(100vw - 32px));
   padding: 8px 11px;
   border-radius: 9px;
-  background: #023047;
+  background: #1c1b19;
   color: #fff;
   font-size: 12px;
   font-weight: 500;
@@ -124,7 +124,7 @@ label:has(> .sr-only:focus-visible) {
 }
 .tip-light .tip {
   background: #fff;
-  color: #023047;
+  color: #1c1b19;
 }
 @media (hover: hover) {
   .tip-wrap:hover .tip {
