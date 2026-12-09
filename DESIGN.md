@@ -14,6 +14,7 @@ colors:
   fill: "#F4F4F1"
   selected: "#FCE9DC"
   line: "#E4E3DE"
+  done: "#E8F3EC"
   attention: "#FFF3E0"
   tag: "#FCE9DC"
   tag-text: "#8A3306"
@@ -165,12 +166,13 @@ The palette is "Tangerine": warm greys for structure, **one** orange for action,
 
 - **Ink `#1C1B19`**: main text, dark selected chips, the toast, and the overlay behind popups (45% sheet, 55% dialogs, 72% QR viewer).
 - **Text secondary `#5E5D58`**: notes, labels, placeholders, inactive bottom-bar items. 6.6:1 on white, 6:1 on fill.
-- **Action `#C4470A`** with white text (4.9:1): **only** the main action. That means the + button, "Trả An" / "Trả" buttons, "Mình đã chuyển xong", Save buttons, the active desktop tab underline, and the expense being edited. Never decoration, never errors or debt.
+- **Action `#C4470A`** with white text (4.9:1): **only** the main action. That means the + button, "Trả An" / "Trả" buttons, "Đánh dấu đã chuyển", Save buttons, the active desktop tab underline, and the expense being edited. Never decoration, never errors or debt.
 - **Action text `#A33A07`**: orange text for links and the active bottom-bar item (6.6:1 on white, 5.6:1 on selected).
 - **Owe `#B42318`** (red) and **get `#137A52`** (green): the money pair for amounts ("bạn cần chuyển", "được nhận lại", balances). Both pass 4.5:1 on fill. Bảng chia uses see-through tints of the same two.
 - **Warn `#F2A93B`**: only the warning icon on the dark error toast.
 - **Surfaces:** paper `#FFFFFF` is the page. Fill `#F4F4F1` is every card and the controls that sit directly on the page. Selected `#FCE9DC` (soft orange) marks repayment rows, your own row, the copied state and the first fun-fact card. Line `#E4E3DE` is borders and dividers.
 - **The tonal rule:** a control inside a fill card turns white. Controls use `var(--ctl)`; cards spread `CARD_TONAL`, both from `lib/colors.js`. Popups and sheets are white with fill controls.
+- **Done `#E8F3EC`** (soft green): only the "Đã chuyển xong" card after marking a payment and the "Bạn đã cân bằng" card. Green text on it is 4.7:1, secondary text 5.8:1.
 - **Attention `#FFF3E0`**: the bank-name reminder, form errors, the panel while editing. **Tag `#FCE9DC` / tag text `#8A3306`**: the "CHI TRƯỚC" label.
 
 ## Typography
@@ -200,7 +202,7 @@ Two screens, the same on phone and desktop:
 
 - **Phone (under 900px):** one column, 640px max with a 16px gutter. A light header: plane + TRIPSPLIT, trip name, "N người · bạn là X", then a share button and a ··· menu (Cài đặt, Lưu chuyến đi, Trợ giúp). A fixed **bottom bar**: Chuyến đi · big orange + · Ai trả ai. + opens the add-expense bottom sheet.
 - **Desktop (900px and up):** 1040px max. Same light header (share button reads "Mời bạn"), then two tabs "Chuyến đi / Ai trả ai" with a 1px divider. Chuyến đi: list on the left, the always-open form on the right (1.35 : 1). Ai trả ai: two equal columns (act on the left, background on the right), Bảng chia full width below.
-- **Pay screen:** a bottom sheet on phone, a centered dialog on desktop. Title "Chuyển cho {name}", the amount at 32px with "Copy số tiền", the QR image with "Lưu ảnh QR" (or a no-QR message asking for the account number in the group chat), the bank-name reminder, and the orange "Mình đã chuyển xong", which records a VND repayment and reloads.
+- **Pay screen:** a bottom sheet on phone, a centered dialog on desktop. Title "Chuyển cho {name}", the amount at 32px with "Copy số tiền", the QR image with "Lưu ảnh QR" (or a no-QR message asking for the account number in the group chat), the bank-name reminder, and the orange "Đánh dấu đã chuyển", which records a VND repayment and reloads.
 - **Rhythm:** 6–9px inside groups, 12px between fields, 24–26px above section headings.
 - **Tap targets:** at least 44×44px everywhere (invisible tap area in `globals.css`).
 

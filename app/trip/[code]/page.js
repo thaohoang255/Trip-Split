@@ -38,6 +38,7 @@ const C = {
   purple: COLORS.ink,        // màu chữ của khoản trả nợ
   text2: COLORS.text2,
   tealText: COLORS.getText,  // chữ "nhận lại", "đã trả"
+  done: COLORS.done,         // nền thẻ đã chuyển xong / cân bằng
   orangeText: COLORS.oweText,// chữ "phải trả"
 };
 
@@ -119,7 +120,9 @@ export default function TripPage() {
   const [bankDraft, setBankDraft] = useState({ name: "", acc: "", holder: "" });
   const [bankBusy, setBankBusy] = useState(false);
   const [accCopied, setAccCopied] = useState(false);
-  const [showPayQr, setShowPayQr] = useState(false); // màn hình chuyển tiền: có số tài khoản thì mã QR thu gọn
+  const [showPayQr, setShowPayQr] = useState(false);
+  const [justPaid, setJustPaid] = useState(null); // vừa đánh dấu đã chuyển: { fromId, toId, amount, entryId } để hiện thẻ "Đã chuyển xong" + Hoàn tác đến khi tải lại trang
+  const [detailsOpen, setDetailsOpen] = useState(false); // Ai trả ai trên điện thoại: phần "Xem chi tiết" (nhớ trên máy) // màn hình chuyển tiền: có số tài khoản thì mã QR thu gọn
 
   // ---- Tải toàn bộ dữ liệu chuyến (gọi RPC get_trip_data) ----
   const loadedOnce = useRef(false);
@@ -197,6 +200,7 @@ export default function TripPage() {
     try {
       stored = localStorage.getItem(`tripsplit_me_${code}`);
       tipsDone = localStorage.getItem(`tripsplit_tips_${code}`);
+      if (localStorage.getItem("tripsplit_details") === "1") setDetailsOpen(true);
     } catch {}
     const found = members.find((m) => m.id === stored);
     if (found) setMeId(found.id);
@@ -262,6 +266,12 @@ export default function TripPage() {
       if (detail[e.participant_ids[0]]) detail[e.participant_ids[0]].got += vnd;
     }
   });
+
+  // Thẻ "Đã chuyển xong": chỉ khi người vừa trả là mình và khoản đó vẫn còn (chưa bị xóa ở chỗ khác)
+  const doneShown = !!(justPaid && justPaid.fromId === meId && (!justPaid.entryId || entries.some((e) => e.id === justPaid.entryId)));
+  const stillOwe = transactions.filter((t) => t.fromId === meId).length;
+  // Khoản trả nợ gần nhất của mình, cho thẻ "Bạn đã cân bằng" lần sau mở lại
+  const lastMinePaid = [...entries].reverse().find((e) => e.type === "transfer" && e.payer_id === meId);
 
   // Tổng tiền A đã trả nợ cho B (các khoản trả nợ đã ghi)
   const paidBetween = (fromId, toId) => entries.reduce((a, e) =>
@@ -356,6 +366,16 @@ export default function TripPage() {
       () => showToast("Máy không cho copy tự động. Hãy nhập số tiền trong app ngân hàng.", "error"),
     );
   }
+  // Hoàn tác "đã chuyển": xóa đúng khoản trả nợ vừa ghi
+  async function undoPaid(entryId) {
+    const { error: delErr } = await supabase.rpc("delete_entry", { p_code: code, p_entry_id: entryId });
+    if (delErr) { failToast("Chưa hoàn tác được. Xóa khoản này trong danh sách khoản chi nhé.", delErr); return; }
+    setJustPaid(null);
+    showToast("Đã hoàn tác");
+    load();
+    setTimeout(() => document.getElementById("part-title")?.focus({ preventScroll: true }), 120);
+  }
+
   async function confirmPaid() {
     if (!pay || payBusy) return;
     setPayBusy(true);
@@ -373,13 +393,14 @@ export default function TripPage() {
     setPayBusy(false);
     setPay(null);
     load();
-    showToast(`Đã đánh dấu ${nameOf(done.fromId)} chuyển ${nameOf(done.toId)} · ${fmt(done.amount)}`, "ok", "",
-      created ? { label: "Hoàn tác", run: async () => {
-        const { error: delErr } = await supabase.rpc("delete_entry", { p_code: code, p_entry_id: created.id });
-        if (delErr) { failToast("Chưa hoàn tác được. Xóa khoản này trong danh sách khoản chi nhé.", delErr); return; }
-        showToast("Đã hoàn tác");
-        load();
-      } } : null);
+    const self = done.fromId === meId;
+    if (self) {
+      setJustPaid({ fromId: done.fromId, toId: done.toId, amount: done.amount, entryId: created?.id || null });
+      setTab("expenses");
+      setTimeout(() => document.getElementById("done-title")?.focus({ preventScroll: true }), 60);
+    }
+    showToast(self ? `Bạn đã chuyển ${nameOf(done.toId)} · ${fmt(done.amount)}` : `Đã ghi ${nameOf(done.fromId)} chuyển ${nameOf(done.toId)} · ${fmt(done.amount)}`, "ok", "",
+      created ? { label: "Hoàn tác", run: () => undoPaid(created.id) } : null);
   }
 
   // Số tài khoản: mở hộp sửa, lưu (chỉ giữ chữ số), copy
@@ -602,7 +623,21 @@ export default function TripPage() {
   function showToast(text, kind = "ok", detail = "", action = null) {
     setToast({ text, kind, detail, action });
     clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), kind === "error" || action ? 6500 : 2800);
+    toastTimer.current = setTimeout(() => setToast(null), action ? 10000 : kind === "error" ? 6500 : 2800);
+  }
+
+  function toggleDetails() {
+    setDetailsOpen((v) => {
+      try { localStorage.setItem("tripsplit_details", v ? "0" : "1"); } catch {}
+      return !v;
+    });
+  }
+
+  // Di chuột / focus vào thông báo thì dừng đếm giờ, rời ra thì đếm lại từ đầu (WCAG 2.2.1)
+  function holdToast() { clearTimeout(toastTimer.current); }
+  function releaseToast() {
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), toast?.action ? 10000 : 2800);
   }
 
   // Lỗi: một câu tiếng Việt cho người dùng, chi tiết kỹ thuật ở dòng nhỏ cho người quản lý chuyến
@@ -722,17 +757,43 @@ export default function TripPage() {
             </button>
           )}
         </div>
-        {done > 0 && (
-          <div style={{ fontSize: "0.75rem", color: C.text2, display: "flex", alignItems: "center", gap: 4, marginTop: 2 }}>
-            <Check size={12} weight="bold" color={C.tealText} aria-hidden="true" />đã chuyển {fmt(done)}
-          </div>
-        )}
       </li>
     );
   };
+  // Mục "ĐÃ CHUYỂN" cuối hóa đơn: mỗi khoản trả nợ một dòng xám có dấu check. Dòng của mình bấm được để sửa.
+  const doneTransfers = entries.filter((e) => e.type === "transfer").reverse();
+  const receiptDone = doneTransfers.length === 0 ? null : (
+    <section aria-label="Đã chuyển" style={{ marginTop: transactions.length ? 14 : 0 }}>
+      <div className="rsect" aria-hidden="true">ĐÃ CHUYỂN</div>
+      <ul style={{ listStyle: "none", padding: 0 }}>
+        {doneTransfers.map((e) => {
+          const mine = e.payer_id === meId;
+          const from = mine ? "Bạn" : nameOf(e.payer_id);
+          const to = e.participant_ids[0] === meId ? "bạn" : nameOf(e.participant_ids[0]);
+          const amt = fmt(toVND(e.amount, e.currency, rates));
+          return (
+            <li key={e.id} style={{ padding: "5px 0" }}>
+              <div className="rline" style={{ color: C.text2 }}>
+                <Check size={14} weight="bold" color={C.tealText} aria-hidden="true" style={{ alignSelf: "center", flexShrink: 0 }} />
+                <span className="rwho" style={{ fontWeight: 600 }}>{from} <span aria-hidden="true">→</span><span className="sr-only"> đã chuyển cho </span> {to}</span>
+                <span className="rdots" aria-hidden="true" />
+                <span className="ramt" style={{ fontWeight: 700 }}>{amt}</span>
+                {mine && (
+                  <button type="button" onClick={() => { setTab("expenses"); startEdit(e); }} aria-label={`Sửa khoản bạn đã chuyển ${nameOf(e.participant_ids[0])} ${amt}`}
+                    style={{ alignSelf: "center", border: "none", background: "none", color: C.accText, fontWeight: 700, fontSize: "0.8125rem", textDecoration: "underline", cursor: "pointer", padding: "10px 0 10px 6px", margin: "-10px 0" }}>
+                    Sửa
+                  </button>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
   const receiptSection = (label, list) => list.length === 0 ? null : (
     <section aria-label={label}>
-      {rcHasMine && <div className="rsect" aria-hidden="true">{label.toUpperCase()}</div>}
+      {(rcHasMine || doneTransfers.length > 0) && <div className="rsect" aria-hidden="true">{label.toUpperCase()}</div>}
       <ul style={{ listStyle: "none", padding: 0 }}>{list.map(receiptLine)}</ul>
     </section>
   );
@@ -871,6 +932,10 @@ export default function TripPage() {
         @media (prefers-reduced-motion: reduce) { .chip, .entry { transition: none; } .entry:active { transform: none; } }
         .inp { width:100%; padding:12px 12px; border:none; border-radius:10px; background:var(--ctl); font-size:1rem; outline:none; box-shadow:0 0 0 0 rgba(33,158,188,0); transition: box-shadow .15s; }
         .inp:focus { box-shadow:0 0 0 2px ${C.teal}; }
+        .donechk { width:40px; height:40px; border-radius:999px; background:${C.tealText}; display:grid; place-items:center; }
+        .donechk path { stroke-dasharray:24; stroke-dashoffset:24; animation: drawchk .32s .08s cubic-bezier(.2,.8,.2,1) forwards; }
+        @keyframes drawchk { to { stroke-dashoffset:0; } }
+        @media (prefers-reduced-motion: reduce) { .donechk path { animation:none; stroke-dashoffset:0; } }
         .receipt { background:${C.fill}; --ctl:#fff; border-radius:14px; position:relative; }
         .rline { display:flex; align-items:baseline; gap:6px; font-size:0.9375rem; }
         .rwho { font-weight:700; min-width:0; overflow-wrap:anywhere; }
@@ -934,8 +999,30 @@ export default function TripPage() {
         {tab === "expenses" && (
           <div style={wide ? { display: "grid", gridTemplateColumns: "minmax(0,1.35fr) minmax(0,1fr)", gap: 24, alignItems: "start" } : undefined}>
           <div>
+            {/* Vừa đánh dấu đã chuyển: thẻ xanh "Đã chuyển xong", Hoàn tác ở ngay đây đến khi tải lại trang */}
+            {doneShown && (
+              <div style={{ background: C.done, borderRadius: 14, padding: 16, display: "grid", gap: 8, marginBottom: 14 }}>
+                <div className="donechk" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </div>
+                <h2 id="done-title" tabIndex={-1} style={{ fontWeight: 800, fontSize: "1.0625rem" }}>Đã chuyển xong cho {nameOf(justPaid.toId)}</h2>
+                <div style={{ fontSize: "1.5rem", fontWeight: 800, color: C.tealText, fontVariantNumeric: "tabular-nums", lineHeight: 1.2 }}>{fmt(justPaid.amount)}</div>
+                <div style={{ fontSize: "0.84375rem", color: C.text2, lineHeight: 1.5 }}>
+                  {nameOf(justPaid.toId)} sẽ thấy trong Ai trả ai. {stillOwe > 0 ? `Bạn còn ${stillOwe} lần chuyển nữa bên dưới.` : "Bạn đã cân bằng, không cần chuyển thêm."}
+                </div>
+                {justPaid.entryId && (
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, fontSize: "0.84375rem", color: C.text2 }}>
+                    <span>Bấm nhầm?</span>
+                    <button type="button" onClick={() => undoPaid(justPaid.entryId)} aria-label={`Hoàn tác: bỏ đánh dấu đã chuyển ${nameOf(justPaid.toId)} ${fmt(justPaid.amount)}`}
+                      style={{ border: "none", background: "none", color: C.accText, fontWeight: 800, fontSize: "0.84375rem", textDecoration: "underline", cursor: "pointer", minHeight: 44, padding: "0 4px" }}>
+                      Hoàn tác
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
             {/* "Phần của bạn": câu trả lời quan trọng nhất (chuyển cho ai, bao nhiêu) nằm ngay đầu màn hình */}
-            {(() => {
+            {!(doneShown && stillOwe === 0 && !transactions.some((t) => t.toId === meId)) && (() => {
               const card = { ...CARD_TONAL, borderRadius: 14, padding: 16, display: "grid", gap: 10 };
               const row = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, background: CTL, borderRadius: 10, padding: "10px 12px" };
               const bigLabel = { fontSize: "0.84375rem", color: C.text2, fontWeight: 400 };
@@ -1041,13 +1128,28 @@ export default function TripPage() {
                 );
               }
 
+              if (entries.length === 0) {
+                return (
+                  <div style={card}>
+                    <h2 id="part-title" tabIndex={-1} style={{ fontWeight: 700, fontSize: "0.9375rem" }}>Chưa có khoản chi nào.</h2>
+                    <div style={{ fontSize: "0.84375rem", color: C.text2 }}>
+                      {wide ? "Nhập khoản đầu tiên ở khung bên phải, phần của bạn sẽ hiện ở đây." : "Bấm nút + ở dưới để nhập khoản đầu tiên, phần của bạn sẽ hiện ở đây."}
+                    </div>
+                  </div>
+                );
+              }
               return (
-                <div style={card}>
-                  <h2 id="part-title" tabIndex={-1} style={{ fontWeight: 700, fontSize: "0.9375rem", display: "flex", alignItems: "center", gap: 6 }}>
-                    {entries.length === 0 ? "Chưa có khoản chi nào." : <>Bạn đã cân bằng <Check size={16} weight="bold" color={C.tealText} aria-hidden="true" /></>}
+                <div style={{ ...card, background: C.done }}>
+                  <h2 id="part-title" tabIndex={-1} style={{ fontWeight: 800, fontSize: "1rem", display: "flex", alignItems: "center", gap: 10 }}>
+                    <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 999, background: C.tealText, display: "grid", placeItems: "center", flexShrink: 0 }}>
+                      <Check size={16} weight="bold" color="#fff" />
+                    </span>
+                    Bạn đã cân bằng
                   </h2>
-                  <div style={{ fontSize: "0.84375rem", color: C.text2 }}>
-                    {entries.length === 0 ? (wide ? "Nhập khoản đầu tiên ở khung bên phải, phần của bạn sẽ hiện ở đây." : "Bấm nút + ở dưới để nhập khoản đầu tiên, phần của bạn sẽ hiện ở đây.") : "Bạn không cần chuyển hay nhận thêm gì."}
+                  <div style={{ fontSize: "0.84375rem", color: C.text2, lineHeight: 1.5 }}>
+                    {lastMinePaid
+                      ? `Đã chuyển ${nameOf(lastMinePaid.participant_ids[0])} ${fmt(toVND(lastMinePaid.amount, lastMinePaid.currency, rates))}. Ghi nhầm thì sửa trong danh sách khoản chi.`
+                      : "Bạn không cần chuyển hay nhận thêm gì."}
                   </div>
                 </div>
               );
@@ -1142,7 +1244,7 @@ export default function TripPage() {
               )}
               {!editingItin && !trip.itinerary_url && (
                 <button onClick={() => { setItinInput(""); setEditingItin(true); }}
-                  style={{ border: "none", background: "none", color: C.text2, fontWeight: 600, fontSize: "0.84375rem", cursor: "pointer", padding: 0 }}>
+                  style={{ border: "none", background: "none", color: C.text2, fontWeight: 600, fontSize: "0.84375rem", cursor: "pointer", padding: 0, minHeight: 44, margin: "-10px 0" }}>
                   <Plus size={14} weight="bold" aria-hidden="true" style={{ verticalAlign: -2, marginRight: 6 }} />Gắn link lịch trình (Google Sheet, Docs...)
                 </button>
               )}
@@ -1192,43 +1294,22 @@ export default function TripPage() {
                 Chỉ dòng bạn phải trả mới có nút: hóa đơn để đọc, không để bấm hộ người khác. */}
             <div className="receipt" style={{ padding: "20px 16px 14px" }}>
               {transactions.length === 0 ? (
-                <div style={{ textAlign: "center", color: C.text2, fontSize: "0.9375rem" }}>{entries.length === 0 ? "Chưa có khoản chi nào để tất toán." : "Cả nhóm đã cân bằng, không ai nợ ai."}</div>
+                <>
+                  <div style={{ textAlign: "center", color: C.text2, fontSize: "0.9375rem", marginBottom: doneTransfers.length ? 14 : 0 }}>{entries.length === 0 ? "Chưa có khoản chi nào để tất toán." : "Cả nhóm đã cân bằng, không ai nợ ai."}</div>
+                  {receiptDone}
+                </>
               ) : (
                 <>
                   {receiptSection("Bạn chuyển", rcMineOut)}
                   {receiptSection("Bạn nhận", rcMineIn)}
                   {receiptSection("Cả nhóm", rcOthers)}
+                  {receiptDone}
                   <div style={{ textAlign: "center", fontSize: "0.75rem", color: C.text2, marginTop: 10 }}>
                     Chỉ cần {transactions.length} lần chuyển khoản
                   </div>
                 </>
               )}
             </div>
-
-            {/* Đã chuyển: các khoản trả nợ đã ghi nhận, đánh dấu xong */}
-            {(() => {
-              const done = entries.filter((e) => e.type === "transfer").reverse();
-              if (done.length === 0) return null;
-              return (
-                <>
-                  <h2 style={sectionHead}>Đã chuyển</h2>
-                  <div style={{ ...CARD_TONAL, borderRadius: 14, padding: "4px 16px 10px" }}>
-                    {done.map((e, idx) => (
-                      <div key={e.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 0", borderTop: idx === 0 ? "none" : `1px solid ${C.line}` }}>
-                        <CheckCircle size={20} weight="fill" color={C.tealText} aria-hidden="true" style={{ flexShrink: 0 }} />
-                        <div style={{ flex: 1, minWidth: 0, fontSize: "0.9375rem", fontWeight: 600, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                          {nameOf(e.payer_id)}{e.payer_id === meId ? " (bạn)" : ""}
-                          <ArrowRight size={13} weight="bold" color={C.text2} aria-label="đã chuyển cho" />
-                          {nameOf(e.participant_ids[0])}{e.participant_ids[0] === meId ? " (bạn)" : ""}
-                        </div>
-                        <div style={{ fontWeight: 800, fontSize: "0.9375rem", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{fmt(toVND(e.amount, e.currency, rates))}</div>
-                      </div>
-                    ))}
-                    <div style={{ fontSize: "0.75rem", color: C.text2 }}>Ghi nhầm? Sửa hoặc xóa trong danh sách khoản chi ở Chuyến đi.</div>
-                  </div>
-                </>
-              );
-            })()}
 
             {/* Mã QR nhận tiền: chỉ người được nhận lại tiền mới cần. Hành động nên nằm ở cột chính. */}
             {(() => {
@@ -1283,7 +1364,18 @@ export default function TripPage() {
               );
             })()}
           </div>
-          <div>
+          {!wide && (
+            <button type="button" aria-expanded={detailsOpen} aria-controls="details-panel" onClick={toggleDetails}
+              style={{ marginTop: 22, width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, background: "#fff", border: "none", boxShadow: `inset 0 0 0 1.5px ${C.line}`, borderRadius: 14, padding: "14px 16px", cursor: "pointer", color: C.ink, textAlign: "left" }}>
+              <span>
+                <span style={{ display: "block", fontWeight: 800, fontSize: "0.9375rem" }}>Xem chi tiết</span>
+                <span style={{ display: "block", fontSize: "0.78125rem", color: C.text2 }}>Tổng quan · từng người · bảng chia · chuyện bên lề</span>
+              </span>
+              <CaretDown size={18} weight="bold" aria-hidden="true" style={{ flexShrink: 0, transform: detailsOpen ? "rotate(180deg)" : "none", transition: "transform .15s" }} />
+            </button>
+          )}
+          {(wide || detailsOpen) && (
+          <div id="details-panel">
             {/* ---- Cột phụ: số liệu để hiểu vì sao ra các con số bên trái ---- */}
             <h2 style={wide ? { ...sectionHead, marginTop: 0 } : sectionHead}>Tổng quan</h2>
             {/* Điện thoại: "Tổng chi" chiếm cả hàng, hai ô còn lại chung một hàng, để số tiền không bị ngắt dòng */}
@@ -1375,21 +1467,22 @@ export default function TripPage() {
               </div>
             </div>
           </div>
+          )}
           </div>
           {/* Bảng chia từng khoản: để cả nhóm soát lại, mở khi cần */}
-          <button type="button" aria-expanded={showMatrix} onClick={() => setShowMatrix((v) => !v)}
+          {(wide || detailsOpen) && <button type="button" aria-expanded={showMatrix} onClick={() => setShowMatrix((v) => !v)}
             style={{ marginTop: 26, width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, background: C.fill, border: "none", borderRadius: 14, padding: "14px 16px", cursor: "pointer", color: C.ink, textAlign: "left" }}>
             <span>
               <span style={{ display: "block", fontWeight: 800, fontSize: "0.9375rem" }}>Bảng chia từng khoản</span>
               <span style={{ display: "block", fontSize: "0.84375rem", color: C.text2 }}>Mỗi khoản chia cho ai bao nhiêu, để soát lại trước khi chuyển</span>
             </span>
             <CaretDown size={18} weight="bold" aria-hidden="true" style={{ flexShrink: 0, transform: showMatrix ? "rotate(180deg)" : "none", transition: "transform .15s" }} />
-          </button>
+          </button>}
           </>
         )}
 
         {/* ============ BẢNG CHIA — cả nhóm xem lại lần cuối trước khi chuyển tiền ============ */}
-        {tab === "summary" && showMatrix && (() => {
+        {tab === "summary" && showMatrix && (wide || detailsOpen) && (() => {
           const scrollMode = members.length > 4; // nhiều người thì cuộn ngang, cột tên khoản đứng yên
           const newestFirst = [...entries].reverse(); // giống danh sách khoản chi: mới nhất ở trên
           const expRows = newestFirst.filter((e) => e.type === "expense");
@@ -1575,7 +1668,7 @@ export default function TripPage() {
               const on = tab === key;
               const item = (
                 <button key={key} type="button" aria-current={on ? "page" : undefined}
-                  onClick={() => { setTab(key); window.scrollTo(0, 0); if (key === "summary") load(); setTimeout(() => document.getElementById(key === "summary" ? "receipt-title" : "part-title")?.focus({ preventScroll: true }), 0); }}
+                  onClick={() => { setTab(key); window.scrollTo(0, 0); if (key === "summary") load(); setTimeout(() => (document.getElementById(key === "summary" ? "receipt-title" : "part-title") || document.getElementById("done-title"))?.focus({ preventScroll: true }), 0); }}
                   style={{ border: "none", background: "none", display: "grid", justifyItems: "center", gap: 2, padding: "6px 0", cursor: "pointer", fontSize: "0.75rem", fontWeight: 700, color: on ? C.accText : C.text2 }}>
                   <Icon size={24} weight={on ? "fill" : "bold"} aria-hidden="true" />{label}
                 </button>
@@ -1606,15 +1699,18 @@ export default function TripPage() {
             {/* Nội dung cuộn ở giữa, thanh dưới (nhắc kiểm tra tên + nút đánh dấu) luôn dính đáy: không phải cuộn mới thấy */}
             <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="pay-title" onClick={(e) => e.stopPropagation()}
               style={{ background: "#fff", width: "100%", maxWidth: wide ? 420 : 640, maxHeight: wide ? "calc(100dvh - 32px)" : "94dvh", borderRadius: wide ? 18 : "18px 18px 0 0", display: "flex", flexDirection: "column", overflow: "hidden" }}>
-              <div style={{ overflowY: "auto", padding: wide ? "22px 22px 12px" : "8px 18px 12px", display: "grid", gap: 12 }}>
+              {/* Đầu tấm dính trên: tên người nhận + nút đóng luôn thấy, kể cả khi cuộn xem mã QR */}
+              <div style={{ padding: wide ? "20px 22px 10px" : "8px 18px 10px", display: "grid", gap: 8 }}>
                 {!wide && <div style={{ width: 38, height: 4, borderRadius: 4, background: C.line, margin: "0 auto" }} aria-hidden="true" />}
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <h2 id="pay-title" style={{ flex: 1, fontSize: "1.125rem", fontWeight: 800 }}>{self ? `Chuyển cho ${toName}` : `${nameOf(pay.fromId)} chuyển cho ${toName}`}</h2>
                   <button type="button" onClick={() => setPay(null)} aria-label="Đóng"
-                    style={{ border: "none", background: C.fill, color: C.ink, cursor: "pointer", borderRadius: 999, width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    style={{ border: "none", background: C.fill, color: C.ink, cursor: "pointer", borderRadius: 999, width: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     <X size={16} weight="bold" aria-hidden="true" />
                   </button>
                 </div>
+              </div>
+              <div style={{ overflowY: "auto", padding: wide ? "2px 22px 12px" : "2px 18px 12px", display: "grid", gap: 12 }}>
                 <div style={{ ...CARD_TONAL, borderRadius: 14, padding: "12px 14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                   <div style={{ fontSize: "2rem", fontWeight: 800, fontVariantNumeric: "tabular-nums", lineHeight: 1.15, whiteSpace: "nowrap" }}>{fmt(pay.amount)}</div>
                   <button type="button" onClick={copyAmount}
@@ -1622,6 +1718,7 @@ export default function TripPage() {
                     {amtCopied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}{amtCopied ? "Đã copy" : "Copy số tiền"}
                   </button>
                 </div>
+                {self && <div style={{ fontSize: "0.8125rem", color: C.text2, lineHeight: 1.5, marginTop: -4 }}>App không chuyển tiền. Chuyển trong app ngân hàng, xong quay lại bấm Đánh dấu đã chuyển.</div>}
                 {bank && (
                   <div style={{ ...CARD_TONAL, borderRadius: 14, padding: "12px 14px", display: "grid", gap: 4 }}>
                     <div style={{ fontSize: "0.84375rem", color: C.text2 }}>{bank.bank_name}</div>
@@ -1637,20 +1734,23 @@ export default function TripPage() {
                 )}
                 {to?.qr_url && bank && (
                   <button type="button" aria-expanded={showPayQr} onClick={() => setShowPayQr((v) => !v)}
-                    style={{ justifySelf: "start", border: "none", background: "none", padding: "2px 0", cursor: "pointer", color: C.accText, fontWeight: 700, fontSize: "0.84375rem", display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    style={{ justifySelf: "start", border: "none", background: "none", padding: "0 4px 0 0", minHeight: 44, margin: "-8px 0", cursor: "pointer", color: C.accText, fontWeight: 700, fontSize: "0.84375rem", display: "inline-flex", alignItems: "center", gap: 6 }}>
                     <QrCode size={16} weight="bold" aria-hidden="true" />{showPayQr ? "Ẩn mã QR" : "Hoặc quét mã QR"}
                   </button>
                 )}
                 {qrOpen && (
-                  <>
+                  // Mã QR bên trái, nút lưu ảnh + hướng dẫn bên phải: không bị đẩy xuống dưới thanh đáy
+                  <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 190px) minmax(0, 1fr)", gap: 14, alignItems: "center" }}>
                     <img src={to.qr_url} alt={`Mã QR nhận tiền của ${toName}`}
-                      style={{ display: "block", justifySelf: "center", maxWidth: "100%", maxHeight: wide ? "34dvh" : "30dvh", width: "auto", height: "auto", objectFit: "contain", borderRadius: 10, border: `1px solid ${C.line}` }} />
-                    <a href={to.qr_url} download={`QR-${toName}.png`} target="_blank" rel="noopener noreferrer"
-                      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, padding: 10, borderRadius: 10, boxShadow: `inset 0 0 0 1.5px ${C.line}`, color: C.ink, fontWeight: 700, fontSize: "0.9375rem", textDecoration: "none" }}>
-                      <DownloadSimple size={17} weight="bold" aria-hidden="true" />Lưu ảnh QR
-                    </a>
-                    <div style={{ fontSize: "0.75rem", color: C.text2, lineHeight: 1.5 }}>Lưu ảnh, mở app ngân hàng và chọn quét mã QR từ ảnh trong máy.</div>
-                  </>
+                      style={{ display: "block", width: "100%", maxHeight: wide ? "34dvh" : "28dvh", height: "auto", objectFit: "contain", borderRadius: 10, border: `1px solid ${C.line}` }} />
+                    <div style={{ display: "grid", gap: 8 }}>
+                      <a href={to.qr_url} download={`QR-${toName}.png`} target="_blank" rel="noopener noreferrer"
+                        style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "11px 10px", borderRadius: 10, boxShadow: `inset 0 0 0 1.5px ${C.line}`, color: C.ink, fontWeight: 700, fontSize: "0.875rem", textDecoration: "none", whiteSpace: "nowrap" }}>
+                        <DownloadSimple size={17} weight="bold" aria-hidden="true" />Lưu ảnh QR
+                      </a>
+                      <div style={{ fontSize: "0.75rem", color: C.text2, lineHeight: 1.5 }}>Lưu ảnh, mở app ngân hàng, chọn quét mã QR từ ảnh trong máy.</div>
+                    </div>
+                  </div>
                 )}
                 {!to?.qr_url && !bank && (
                   <div style={{ fontSize: "0.84375rem", background: C.fill, borderRadius: 10, padding: "10px 12px", lineHeight: 1.5 }}>
@@ -1659,10 +1759,10 @@ export default function TripPage() {
                 )}
               </div>
               <div style={{ borderTop: `1px solid ${C.line}`, background: "#fff", padding: wide ? "12px 22px 18px" : "10px 18px calc(12px + env(safe-area-inset-bottom, 0px))", display: "grid", gap: 8 }}>
-                <div style={{ fontSize: "0.84375rem", background: C.attention, borderRadius: 10, padding: "8px 12px", lineHeight: 1.45 }}>
+                <div style={{ fontSize: "0.8125rem", background: C.attention, borderRadius: 10, padding: "7px 12px", lineHeight: 1.4 }}>
                   {bank?.bank_holder
-                    ? <>Khi chuyển, app ngân hàng phải hiện tên <b>{bank.bank_holder}</b>. Khác tên thì dừng lại hỏi {toName}.</>
-                    : <>Khi chuyển, kiểm tra tên chủ tài khoản trong app ngân hàng đúng là {toName}.</>}
+                    ? <>App ngân hàng phải hiện tên <b>{bank.bank_holder}</b>. Khác tên thì dừng lại hỏi {toName}.</>
+                    : <>Kiểm tra tên chủ tài khoản trong app ngân hàng đúng là {toName}.</>}
                 </div>
                 {self && (
                   <button type="button" onClick={confirmPaid} disabled={payBusy}
@@ -1670,7 +1770,6 @@ export default function TripPage() {
                     <Check size={18} weight="bold" aria-hidden="true" />{payBusy ? "Đang ghi nhận..." : "Đánh dấu đã chuyển"}
                   </button>
                 )}
-                {self && <div style={{ fontSize: "0.75rem", color: C.text2, textAlign: "center" }}>App không chuyển tiền. Bấm sau khi đã chuyển trong app ngân hàng.</div>}
               </div>
             </div>
           </div>
@@ -1727,7 +1826,7 @@ export default function TripPage() {
             "Phần của bạn luôn nằm đầu màn hình Chuyến đi: cần chuyển cho ai bao nhiêu, hoặc được nhận lại bao nhiêu. Ai trả ai cho xem cả nhóm.",
             "Người được nhận tiền nên thêm mã QR ngân hàng (chụp màn hình mã QR nhận tiền trong app ngân hàng).",
             "Người trả bấm Trả: hiện số tiền và mã QR. Chuyển xong bấm Đánh dấu đã chuyển để app ghi lại (bấm nhầm thì Hoàn tác). Luôn kiểm tra tên chủ tài khoản trong app ngân hàng trước khi chuyển.",
-            "Muốn kiểm tra kỹ từng khoản? Ở cuối Ai trả ai, mở Bảng chia từng khoản.",
+            "Muốn kiểm tra kỹ từng khoản? Ở cuối Ai trả ai, mở Xem chi tiết rồi Bảng chia từng khoản.",
           ] },
         ];
         const buttons = [
@@ -2030,7 +2129,7 @@ export default function TripPage() {
       <div role="status" aria-live="polite" className="sr-only">{toast && toast.kind !== "error" ? `${toast.text}${toast.action ? `. Có nút ${toast.action.label}.` : ""}` : ""}</div>
       <div role="alert" className="sr-only">{toast && toast.kind === "error" ? `${toast.text} ${toast.detail || ""}` : ""}</div>
       {toast && (
-        <div onClick={() => setToast(null)}
+        <div onClick={() => setToast(null)} onMouseEnter={holdToast} onMouseLeave={releaseToast} onFocus={holdToast} onBlur={releaseToast}
           style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: wide || sheetOpen || pay ? "calc(20px + env(safe-area-inset-bottom, 0px))" : "calc(92px + env(safe-area-inset-bottom, 0px))", zIndex: 90, maxWidth: "calc(100% - 32px)", width: "max-content",
             background: C.ink, color: "#fff", display: "flex", alignItems: "center", gap: 12,
             borderRadius: 12, padding: "11px 16px", fontSize: "0.84375rem", fontWeight: 600, lineHeight: 1.4, cursor: "pointer" }}>
