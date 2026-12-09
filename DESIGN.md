@@ -24,33 +24,41 @@ typography:
     letterSpacing: "-0.5px"
   headline:
     fontFamily: "Nunito, system-ui, sans-serif"
-    fontSize: "1.3125rem"
+    fontSize: "1.375rem"
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "-0.3px"
   title:
     fontFamily: "Nunito, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.125rem"
     fontWeight: 800
+  input:
+    fontFamily: "Nunito, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
   body:
     fontFamily: "Nunito, system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
-  label:
+  meta:
+    fontFamily: "Nunito, system-ui, sans-serif"
+    fontSize: "0.84375rem"
+    fontWeight: 400
+  caption:
     fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "0.75rem"
-    fontWeight: 600
+    fontWeight: 400
+  caps:
+    fontFamily: "Nunito, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 700
+    letterSpacing: "1.5px"
   brand:
     fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "3px"
-  amount-hero:
-    fontFamily: "Nunito, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 800
-    lineHeight: 1.2
 rounded:
   sm: "6px"
   md: "10px"
@@ -163,13 +171,21 @@ The palette is "Biển" (the sea): one deep navy for structure, one orange for a
 
 One family, **Nunito**, a rounded variable font (weights 200–1000) with full Vietnamese support, self-hosted with `next/font`. Its rounded letter ends carry the playful, sunny mood; numbers stay crisp, and its tabular figures line up. All sizes are in `rem` so they follow the reader's browser text size, and they render at the listed pixel sizes by default.
 
-- **Display** 32px / 800: the home page headline only.
-- **Headline** 21px / 800: the trip name.
-- **Title** 16–17px / 800: section headings ("Hóa đơn tất toán", "Chi tiết từng người") and popup titles.
-- **Body** 13.5–15px: list rows, notes, form text. Inputs are always **16px**, because smaller text makes iPhone Safari zoom in.
-- **Label** 12–12.5px / 600: field labels, table headers.
+Eight sizes, each with one job. Every step is clearly bigger than the one below, so headings, main text, secondary text and notes sort themselves at a glance. Don't add sizes in between; pick the role instead.
+
+| Role | Size | Used for |
+|---|---|---|
+| Display | 32px / 800 | the home page headline only |
+| Headline | 22px / 800 | the trip name, the header total on desktop, the "your part" total |
+| Title | 18px / 800 | section and popup headings, key amounts (receipt, stat values, phone header total) |
+| Input | 16px | every text field, because smaller text makes iPhone Safari zoom in |
+| Body | 15px | list rows and their amounts, tabs, main buttons, help and dialog text, empty states |
+| Meta | 13.5px | secondary lines under a row, field labels, chips, small buttons |
+| Caption | 12px | notes, table headers, tooltips, fun-fact labels, the four header buttons (bold, so all four fit on one row of a 360px phone) |
+| Caps | 11px / 700 | short spaced capital labels only: "TỔNG CHI", "CHI TRƯỚC", list section labels |
+
 - **Brand** 12px / 600, uppercase, 3px letter spacing, 75% opacity: "TRIPSPLIT", always paired with the yellow plane.
-- **Amounts** use tabular numbers (`font-variant-numeric: tabular-nums`), so columns of money line up. The "your part" total is 24px / 800.
+- **Amounts** use tabular numbers (`font-variant-numeric: tabular-nums`), so columns of money line up.
 
 ## Layout
 

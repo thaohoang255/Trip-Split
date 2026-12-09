@@ -554,15 +554,15 @@ export default function TripPage() {
 
   const currencyList = Object.keys(rates);
   const allIds = members.map((m) => m.id);
-  const fieldLabel = { display: "block", fontSize: "0.78125rem", fontWeight: 600, color: C.ink, marginBottom: 5 };
-  const sectionHead = { fontSize: "1rem", fontWeight: 800, color: C.ink, marginTop: 26, marginBottom: 10 }; // tách riêng để ghi đè marginTop không lẫn với shorthand
+  const fieldLabel = { display: "block", fontSize: "0.84375rem", fontWeight: 600, color: C.ink, marginBottom: 5 };
+  const sectionHead = { fontSize: "1.125rem", fontWeight: 800, color: C.ink, marginTop: 26, marginBottom: 10 }; // tách riêng để ghi đè marginTop không lẫn với shorthand
   const settingsHead = { fontSize: "0.84375rem", fontWeight: 700, color: C.ink, marginBottom: 8 };
 
   // 4 nút của chuyến: điện thoại nằm trong header nền xanh đậm (nút trong suốt), máy tính nằm cuối
   // thanh tab nền sáng (nút nền xanh nhạt như chip thành viên; trạng thái "đã" xanh đậm hơn kèm dấu tích)
   const pill = (on) => wide
-    ? { background: on ? C.selected : C.fill, color: on ? C.tealText : C.ink, border: "none", borderRadius: 999, padding: "7px 12px", fontSize: "0.78125rem", cursor: "pointer", fontWeight: 600, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 5 }
-    : { background: on ? "#fff" : "rgba(255,255,255,.15)", color: on ? C.tealDark : "#fff", border: "none", borderRadius: 999, padding: "8px 9px", fontSize: "0.78125rem", cursor: "pointer", fontWeight: 600, whiteSpace: "nowrap" };
+    ? { background: on ? C.selected : C.fill, color: on ? C.tealText : C.ink, border: "none", borderRadius: 999, padding: "7px 12px", fontSize: "0.84375rem", cursor: "pointer", fontWeight: 600, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 5 }
+    : { background: on ? "#fff" : "rgba(255,255,255,.15)", color: on ? C.tealDark : "#fff", border: "none", borderRadius: 999, padding: "8px 9px", fontSize: "0.75rem", cursor: "pointer", fontWeight: 700, whiteSpace: "nowrap" };
   const doneMark = wide ? <Check size={13} weight="bold" color={C.tealText} aria-hidden="true" /> : null;
   const tipTone = wide ? undefined : "light";
   const headerButtons = (
@@ -701,7 +701,7 @@ export default function TripPage() {
               )}
 
               {formError && (
-                <div role="alert" style={{ fontSize: "0.8125rem", color: C.ink, background: C.attention, borderRadius: 10, padding: "9px 12px", marginBottom: 10 }}>{formError}</div>
+                <div role="alert" style={{ fontSize: "0.84375rem", color: C.ink, background: C.attention, borderRadius: 10, padding: "9px 12px", marginBottom: 10 }}>{formError}</div>
               )}
               <button type="button" onClick={addEntry} disabled={busy}
                 style={{ width: "100%", padding: 12, background: busy ? CTL : (fType === "expense" ? C.coral : C.purple), color: busy ? C.text2 : fType === "expense" ? C.ink : "#fff", border: "none", borderRadius: 10, fontWeight: 700, fontSize: "0.9375rem", cursor: busy ? "wait" : "pointer" }}>
@@ -726,7 +726,7 @@ export default function TripPage() {
         .receipt:before { content:""; position:absolute; top:-7px; left:0; right:0; height:14px;
           background:radial-gradient(circle at 8px 0px, transparent 7px, ${C.fill} 7.5px); background-size:18px 14px; }
         .tabs-wide .tabbtn { padding-left:18px; padding-right:18px; }
-        .tabbtn { flex:1; padding:11px 0; border:none; background:transparent; font-size:0.875rem; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; color:${C.text2}; }
+        .tabbtn { flex:1; padding:11px 0; border:none; background:transparent; font-size:0.9375rem; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; color:${C.text2}; }
         .tabbtn.on { color:${C.tealDark}; border-bottom-color:${C.coral}; }
         .typebtn { flex:1; padding:11px 0; border:none; background:var(--ctl); font-size:0.84375rem; font-weight:600; cursor:pointer; color:${C.text2}; }
         .typebtn.on { background:${C.ink}; color:#fff; }
@@ -760,16 +760,16 @@ export default function TripPage() {
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20 }}>
                 <div style={{ minWidth: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6 }}>
-                  <h1 style={{ fontSize: "1.3125rem", fontWeight: 800, letterSpacing: -0.3, lineHeight: 1.2, overflowWrap: "anywhere" }}>{trip.name}</h1>
-                  <div style={{ fontSize: "0.78125rem", opacity: 0.85 }}>
+                  <h1 style={{ fontSize: "1.375rem", fontWeight: 800, letterSpacing: -0.3, lineHeight: 1.2, overflowWrap: "anywhere" }}>{trip.name}</h1>
+                  <div style={{ fontSize: "0.84375rem", opacity: 0.85 }}>
                     {members.length} người · {me
                       ? <>bạn là <b>{me.name}</b></>
                       : <button type="button" onClick={() => setAskWho(true)} style={{ border: "none", background: "none", color: "#fff", font: "inherit", textDecoration: "underline", cursor: "pointer", padding: 0 }}>chọn bạn là ai</button>}
                   </div>
                 </div>
                 <div style={{ textAlign: "right", flexShrink: 0 }}>
-                  <div style={{ fontSize: "0.59375rem", letterSpacing: 2, opacity: 0.7, fontWeight: 600 }}>TỔNG CHI</div>
-                  <div style={{ fontSize: "1.3125rem", fontWeight: 800, marginTop: 2, color: C.sun, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", lineHeight: 1.2 }}>{fmt(totalVND)}</div>
+                  <div style={{ fontSize: "0.6875rem", letterSpacing: 2, opacity: 0.7, fontWeight: 600 }}>TỔNG CHI</div>
+                  <div style={{ fontSize: "1.375rem", fontWeight: 800, marginTop: 2, color: C.sun, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", lineHeight: 1.2 }}>{fmt(totalVND)}</div>
                 </div>
               </div>
             </div>
@@ -783,8 +783,8 @@ export default function TripPage() {
                     </svg>
                     <span style={BRAND_TEXT}>TripSplit</span>
                   </Link>
-                  <h1 style={{ fontSize: "1.3125rem", fontWeight: 800, letterSpacing: -0.3, lineHeight: 1.2, marginTop: 4, overflowWrap: "anywhere" }}>{trip.name}</h1>
-                  <div style={{ fontSize: "0.78125rem", opacity: 0.85, marginTop: 3 }}>
+                  <h1 style={{ fontSize: "1.375rem", fontWeight: 800, letterSpacing: -0.3, lineHeight: 1.2, marginTop: 4, overflowWrap: "anywhere" }}>{trip.name}</h1>
+                  <div style={{ fontSize: "0.84375rem", opacity: 0.85, marginTop: 3 }}>
                     {members.length} người · {me
                       ? <>bạn là <b>{me.name}</b></>
                       : <button type="button" onClick={() => setAskWho(true)} style={{ border: "none", background: "none", color: "#fff", font: "inherit", textDecoration: "underline", cursor: "pointer", padding: 0 }}>chọn bạn là ai</button>}
@@ -792,8 +792,8 @@ export default function TripPage() {
                 </div>
                 {/* Cuống vé: vạch đứt như đường xé vé — ăn rơ với hóa đơn răng cưa ở tab Tổng kết */}
                 <div style={{ ...TEAR_LINE, paddingLeft: 12, textAlign: "right", flexShrink: 0 }}>
-                  <div style={{ fontSize: "0.59375rem", letterSpacing: 2, opacity: 0.7, fontWeight: 600 }}>TỔNG CHI</div>
-                  <div style={{ fontSize: "1.0625rem", fontWeight: 800, marginTop: 2, color: C.sun, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{fmt(totalVND)}</div>
+                  <div style={{ fontSize: "0.6875rem", letterSpacing: 2, opacity: 0.7, fontWeight: 600 }}>TỔNG CHI</div>
+                  <div style={{ fontSize: "1.125rem", fontWeight: 800, marginTop: 2, color: C.sun, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{fmt(totalVND)}</div>
                 </div>
               </div>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 12 }}>
@@ -835,7 +835,7 @@ export default function TripPage() {
           <div>
             {showTips && !askWho && (
               <div style={{ background: C.fill, borderRadius: 12, padding: "14px 16px", marginBottom: 14 }}>
-                <div style={{ fontWeight: 700, fontSize: "0.875rem", color: C.ink, marginBottom: 8 }}>Cách dùng</div>
+                <div style={{ fontWeight: 700, fontSize: "0.9375rem", color: C.ink, marginBottom: 8 }}>Cách dùng</div>
                 {[
                   "Chưa gửi link cho cả nhóm thì bấm Mời bạn ở trên để copy link, rồi dán vào group chat.",
                   wide ? "Ai trả tiền gì thì nhập ở khung bên phải. Mỗi người tự nhập khoản mình đã trả." : "Ai trả tiền gì thì bấm Thêm khoản chi ở cuối màn hình. Mỗi người tự nhập khoản mình đã trả.",
@@ -857,7 +857,7 @@ export default function TripPage() {
               {!editingItin && trip.itinerary_url && (
                 <>
                   <a href={trip.itinerary_url} target="_blank" rel="noopener noreferrer"
-                    style={{ flex: 1, minWidth: 120, color: C.tealDark, fontWeight: 600, fontSize: "0.875rem", textDecoration: "none" }}>
+                    style={{ flex: 1, minWidth: 120, color: C.tealDark, fontWeight: 600, fontSize: "0.9375rem", textDecoration: "none" }}>
                     Xem lịch trình chuyến đi →
                   </a>
                   <button onClick={() => { setItinInput(trip.itinerary_url); setEditingItin(true); }}
@@ -866,7 +866,7 @@ export default function TripPage() {
               )}
               {!editingItin && !trip.itinerary_url && (
                 <button onClick={() => { setItinInput(""); setEditingItin(true); }}
-                  style={{ border: "none", background: "none", color: C.tealDark, fontWeight: 600, fontSize: "0.875rem", cursor: "pointer", padding: 0 }}>
+                  style={{ border: "none", background: "none", color: C.tealDark, fontWeight: 600, fontSize: "0.9375rem", cursor: "pointer", padding: 0 }}>
                   <Plus size={15} weight="bold" aria-hidden="true" style={{ verticalAlign: -2, marginRight: 6 }} />Gắn link lịch trình (Google Sheet, Docs...)
                 </button>
               )}
@@ -875,7 +875,7 @@ export default function TripPage() {
                   <input className="inp" aria-label="Link lịch trình" placeholder="Dán link lịch trình vào đây" value={itinInput}
                     onChange={(e) => setItinInput(e.target.value)} style={{ flex: 1, minWidth: 140 }} />
                   <button onClick={saveItinerary}
-                    style={{ background: C.coral, color: C.ink, border: "none", borderRadius: 10, padding: "9px 16px", fontWeight: 700, cursor: "pointer", fontSize: "0.8125rem" }}>Lưu</button>
+                    style={{ background: C.coral, color: C.ink, border: "none", borderRadius: 10, padding: "9px 16px", fontWeight: 700, cursor: "pointer", fontSize: "0.84375rem" }}>Lưu</button>
                   <button onClick={() => setEditingItin(false)}
                     style={{ border: "none", background: "none", color: C.text2, fontSize: "0.84375rem", padding: "8px 4px", cursor: "pointer" }}>Hủy</button>
                 </>
@@ -883,7 +883,7 @@ export default function TripPage() {
             </div>
 
             {entries.length > 0 && (
-              <div style={{ fontSize: "0.78125rem", color: C.text2, margin: "0 2px 8px" }}>{wide ? "Bấm vào một khoản để sửa hoặc xóa ở khung bên phải." : "Bấm vào một khoản để sửa hoặc xóa."}</div>
+              <div style={{ fontSize: "0.75rem", color: C.text2, margin: "0 2px 8px" }}>{wide ? "Bấm vào một khoản để sửa hoặc xóa ở khung bên phải." : "Bấm vào một khoản để sửa hoặc xóa."}</div>
             )}
             {[...entries].reverse().map((e) => {
               const vnd = toVND(e.amount, e.currency, rates);
@@ -897,18 +897,18 @@ export default function TripPage() {
                   <div style={{ minWidth: 0 }}>
                     {isTransfer ? (
                       <>
-                        <div style={{ fontWeight: 600, fontSize: "0.90625rem", color: C.purple, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                        <div style={{ fontWeight: 600, fontSize: "0.9375rem", color: C.purple, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                           {nameOf(e.payer_id)} <ArrowRight size={14} weight="bold" aria-hidden="true" /> {nameOf(e.participant_ids[0])}
                         </div>
-                        <div style={{ fontSize: "0.78125rem", color: C.text2, marginTop: 3 }}>{e.name === "Chuyển tiền" ? "Trả nợ" : e.name}</div>
+                        <div style={{ fontSize: "0.84375rem", color: C.text2, marginTop: 3 }}>{e.name === "Chuyển tiền" ? "Trả nợ" : e.name}</div>
                       </>
                     ) : (
                       <>
-                        <div style={{ fontWeight: 600, fontSize: "0.90625rem" }}>
+                        <div style={{ fontWeight: 600, fontSize: "0.9375rem" }}>
                           {e.name}
                           {e.prepaid && <span style={{ marginLeft: 8, fontSize: "0.6875rem", background: C.sand, color: C.ink, padding: "2px 8px", borderRadius: 999, fontWeight: 700, whiteSpace: "nowrap" }}>CHI TRƯỚC</span>}
                         </div>
-                        <div style={{ fontSize: "0.78125rem", color: C.text2, marginTop: 3 }}>
+                        <div style={{ fontSize: "0.84375rem", color: C.text2, marginTop: 3 }}>
                           <b style={{ color: C.tealDark }}>{nameOf(e.payer_id)}</b> trả · chia {e.participant_ids.length === members.length ? "cả nhóm" : e.participant_ids.map(nameOf).join(", ")}
                         </div>
                       </>
@@ -916,9 +916,9 @@ export default function TripPage() {
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
                     <div style={{ textAlign: "right" }}>
-                      <div style={{ fontWeight: 800, fontSize: "0.90625rem", fontVariantNumeric: "tabular-nums" }}>{fmt(vnd)}</div>
+                      <div style={{ fontWeight: 800, fontSize: "0.9375rem", fontVariantNumeric: "tabular-nums" }}>{fmt(vnd)}</div>
                       {e.currency !== "VND" && (
-                        <div style={{ fontSize: "0.71875rem", color: C.text2 }}>{Number(e.amount).toLocaleString("vi-VN")} {e.currency}</div>
+                        <div style={{ fontSize: "0.75rem", color: C.text2 }}>{Number(e.amount).toLocaleString("vi-VN")} {e.currency}</div>
                       )}
                     </div>
                     <CaretRight size={16} color={C.text2} aria-hidden="true" />
@@ -927,7 +927,7 @@ export default function TripPage() {
               );
             })}
             {entries.length === 0 && (
-              <div style={{ textAlign: "center", color: C.text2, fontSize: "0.875rem", padding: "8px 0" }}>
+              <div style={{ textAlign: "center", color: C.text2, fontSize: "0.9375rem", padding: "8px 0" }}>
                 {wide ? "Chưa có khoản nào. Nhập khoản đầu tiên ở khung bên phải." : "Chưa có khoản nào. Bấm Thêm khoản chi ở dưới để nhập khoản đầu tiên."}
               </div>
             )}
@@ -937,7 +937,7 @@ export default function TripPage() {
             <aside aria-labelledby="panel-title"
               style={{ position: "sticky", top: 60, background: editingId ? C.attention : C.fill, "--ctl": "#fff", borderRadius: 14, boxShadow: editingId ? `0 0 0 2px ${C.coral}` : "none", padding: 18, maxHeight: "calc(100vh - 80px)", overflowY: "auto" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
-                <h2 id="panel-title" style={{ flex: 1, fontSize: "1.0625rem", fontWeight: 800, color: C.ink }}>{editingId ? "Sửa khoản đã nhập" : "Thêm khoản mới"}</h2>
+                <h2 id="panel-title" style={{ flex: 1, fontSize: "1.125rem", fontWeight: 800, color: C.ink }}>{editingId ? "Sửa khoản đã nhập" : "Thêm khoản mới"}</h2>
                 {editingId && (
                   <>
                     <button type="button" onClick={() => setDeleteTarget(entries.find((x) => x.id === editingId))}
@@ -963,8 +963,8 @@ export default function TripPage() {
             {(() => {
               const card = { ...CARD_TONAL, borderRadius: 14, padding: 16, display: "grid", gap: 10 };
               const row = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, background: CTL, borderRadius: 10, padding: "10px 12px" };
-              const bigLabel = { fontSize: "0.8125rem", color: C.text2 };
-              const bigNum = (color) => ({ fontSize: "1.5rem", fontWeight: 800, color, fontVariantNumeric: "tabular-nums", lineHeight: 1.2 });
+              const bigLabel = { fontSize: "0.84375rem", color: C.text2 };
+              const bigNum = (color) => ({ fontSize: "1.375rem", fontWeight: 800, color, fontVariantNumeric: "tabular-nums", lineHeight: 1.2 });
 
               if (!me) {
                 return (
@@ -997,20 +997,20 @@ export default function TripPage() {
                         <div key={t.toId} style={row}>
                           <div style={{ fontSize: "0.84375rem", fontWeight: 600, minWidth: 0 }}>
                             cho {t.to}
-                            <div style={{ fontSize: "1rem", fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{fmt(t.amount)}</div>
+                            <div style={{ fontSize: "1.125rem", fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{fmt(t.amount)}</div>
                           </div>
                           {to?.qr_url ? (
                             <button type="button" onClick={() => setQrView(t.toId)}
-                              style={{ background: C.ink, border: "none", color: "#fff", borderRadius: 9, padding: "10px 13px", fontSize: "0.8125rem", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 5 }}>
+                              style={{ background: C.ink, border: "none", color: "#fff", borderRadius: 9, padding: "10px 13px", fontSize: "0.84375rem", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 5 }}>
                               <Scan size={15} weight="bold" aria-hidden="true" />Quét QR
                             </button>
                           ) : (
-                            <span style={{ fontSize: "0.78125rem", color: C.text2, whiteSpace: "nowrap" }}>{t.to} chưa có QR</span>
+                            <span style={{ fontSize: "0.84375rem", color: C.text2, whiteSpace: "nowrap" }}>{t.to} chưa có QR</span>
                           )}
                         </div>
                       );
                     })}
-                    <div style={{ fontSize: "0.78125rem", color: C.text2, lineHeight: 1.5 }}>
+                    <div style={{ fontSize: "0.75rem", color: C.text2, lineHeight: 1.5 }}>
                       Trước khi chuyển, kiểm tra tên chủ tài khoản trong app ngân hàng đúng là người nhận.
                     </div>
                   </div>
@@ -1031,7 +1031,7 @@ export default function TripPage() {
                       </div>
                     ))}
                     {me.qr_url ? (
-                      <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "0.8125rem", color: C.text2 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "0.84375rem", color: C.text2 }}>
                         <button type="button" onClick={() => setQrView(me.id)} aria-label="Xem mã QR nhận tiền của bạn"
                           style={{ border: "none", padding: 2, margin: -2, background: "none", cursor: "pointer", display: "flex", flexShrink: 0 }}>
                           <img src={me.qr_url} alt="" style={{ width: 40, height: 40, borderRadius: 6, objectFit: "cover", border: `1px solid ${C.line}` }} />
@@ -1040,10 +1040,10 @@ export default function TripPage() {
                       </div>
                     ) : (
                       <>
-                        <div style={{ fontSize: "0.8125rem", color: C.text2, lineHeight: 1.5 }}>
+                        <div style={{ fontSize: "0.84375rem", color: C.text2, lineHeight: 1.5 }}>
                           Thêm mã QR ngân hàng để người trả quét là chuyển được. Mở app ngân hàng, vào mã QR nhận tiền, chụp màn hình rồi chọn ảnh đó.
                         </div>
-                        <label style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 6, background: C.ink, color: "#fff", borderRadius: 10, padding: "11px 16px", fontSize: "0.875rem", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>
+                        <label style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 6, background: C.ink, color: "#fff", borderRadius: 10, padding: "11px 16px", fontSize: "0.84375rem", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>
                           <Plus size={15} weight="bold" aria-hidden="true" />{qrBusyId === me.id ? "Đang tải ảnh..." : "Thêm mã QR"}
                           <input type="file" accept="image/*" className="sr-only"
                             onChange={(ev) => uploadQR(me, ev.target.files[0])} />
@@ -1069,17 +1069,17 @@ export default function TripPage() {
             <h2 style={sectionHead}>Hóa đơn tất toán</h2>
             <div className="receipt" style={{ padding: "18px 14px 14px" }}>
               {transactions.length === 0 ? (
-                <div style={{ textAlign: "center", color: C.text2, fontSize: "0.875rem" }}>Cả nhóm đã cân bằng, không ai nợ ai.</div>
+                <div style={{ textAlign: "center", color: C.text2, fontSize: "0.9375rem" }}>Cả nhóm đã cân bằng, không ai nợ ai.</div>
               ) : (
                 transactions.map((t, i) => {
                   const mineRow = meId && (t.fromId === meId || t.toId === meId);
                   const toMember = memberOf(t.toId);
-                  const qrBtn = { gridColumn: 2, gridRow: "1 / span 2", borderRadius: 9, padding: "9px 12px", fontSize: "0.8125rem", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 5, border: "none" };
+                  const qrBtn = { gridColumn: 2, gridRow: "1 / span 2", borderRadius: 9, padding: "9px 12px", fontSize: "0.84375rem", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 5, border: "none" };
                   // Tên người trả → người nhận trên một hàng, số tiền bên dưới, nút QR canh phải:
                   // không còn tràn khỏi hóa đơn trên màn hình 375px
                   return (
                     <div key={i} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", columnGap: 10, rowGap: 2, alignItems: "center", padding: "10px 8px", margin: "0 -4px", borderRadius: 10, background: mineRow ? CTL : "transparent" }}>
-                      <div style={{ fontSize: "0.875rem", fontWeight: 700, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minWidth: 0 }}>
+                      <div style={{ fontSize: "0.9375rem", fontWeight: 700, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minWidth: 0 }}>
                         <span style={{ color: C.orangeText }}>{t.from}{t.fromId === meId ? " (bạn)" : ""}</span>
                         <ArrowRight size={14} weight="bold" color={C.text2} aria-label="chuyển cho" />
                         <span style={{ color: C.tealText }}>{t.to}{t.toId === meId ? " (bạn)" : ""}</span>
@@ -1095,15 +1095,15 @@ export default function TripPage() {
                             onChange={(ev) => uploadQR(me, ev.target.files[0])} />
                         </label>
                       ) : (
-                        <span style={{ gridColumn: 2, gridRow: "1 / span 2", fontSize: "0.78125rem", color: C.text2, whiteSpace: "nowrap" }}>Chưa có QR</span>
+                        <span style={{ gridColumn: 2, gridRow: "1 / span 2", fontSize: "0.84375rem", color: C.text2, whiteSpace: "nowrap" }}>Chưa có QR</span>
                       )}
-                      <div style={{ fontWeight: 800, fontSize: "1rem", fontVariantNumeric: "tabular-nums" }}>{fmt(t.amount)}</div>
+                      <div style={{ fontWeight: 800, fontSize: "1.125rem", fontVariantNumeric: "tabular-nums" }}>{fmt(t.amount)}</div>
                     </div>
                   );
                 })
               )}
               {transactions.length > 0 && (
-                <div style={{ textAlign: "center", fontSize: "0.71875rem", color: C.text2, marginTop: 12, letterSpacing: 1.5 }}>
+                <div style={{ textAlign: "center", fontSize: "0.75rem", color: C.text2, marginTop: 12, letterSpacing: 1.5 }}>
                   CHỈ CẦN {transactions.length} LẦN CHUYỂN KHOẢN
                 </div>
               )}
@@ -1123,8 +1123,8 @@ export default function TripPage() {
                       return (
                         <div key={m.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "10px 0", borderTop: idx === 0 ? "none" : `1px solid ${C.line}` }}>
                           <div style={{ minWidth: 0 }}>
-                            <div style={{ fontWeight: 700, fontSize: "0.875rem" }}>{m.name}{m.id === meId && <span style={{ fontWeight: 400, color: C.text2 }}> (bạn)</span>}</div>
-                            <div style={{ fontSize: "0.78125rem", color: C.text2 }}>nhận {fmt(balances[m.id].net)}{from > 0 ? ` từ ${from} người` : ""}</div>
+                            <div style={{ fontWeight: 700, fontSize: "0.9375rem" }}>{m.name}{m.id === meId && <span style={{ fontWeight: 400, color: C.text2 }}> (bạn)</span>}</div>
+                            <div style={{ fontSize: "0.84375rem", color: C.text2 }}>nhận {fmt(balances[m.id].net)}{from > 0 ? ` từ ${from} người` : ""}</div>
                           </div>
                           {m.qr_url ? (
                             <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
@@ -1132,13 +1132,13 @@ export default function TripPage() {
                                 style={{ border: "none", padding: 0, background: "none", cursor: "pointer", display: "flex" }}>
                                 <img src={m.qr_url} alt="" style={{ width: 40, height: 40, borderRadius: 6, objectFit: "cover", border: `1px solid ${C.line}` }} />
                               </button>
-                              <label style={{ fontSize: "0.8125rem", color: C.ink, fontWeight: 600, cursor: "pointer", padding: "8px 0", whiteSpace: "nowrap" }}>
+                              <label style={{ fontSize: "0.84375rem", color: C.ink, fontWeight: 600, cursor: "pointer", padding: "8px 0", whiteSpace: "nowrap" }}>
                                 {qrBusyId === m.id ? "Đang tải ảnh..." : "Đổi ảnh"}
                                 <input type="file" accept="image/*" className="sr-only" onChange={(ev) => uploadQR(m, ev.target.files[0])} />
                               </label>
                             </div>
                           ) : (
-                            <label style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.8125rem", color: C.ink, fontWeight: 700, background: CTL, borderRadius: 9, padding: "9px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>
+                            <label style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.84375rem", color: C.ink, fontWeight: 700, background: CTL, borderRadius: 9, padding: "9px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>
                               <Plus size={14} weight="bold" aria-hidden="true" />{qrBusyId === m.id ? "Đang tải ảnh..." : `Thêm QR của ${label}`}
                               <input type="file" accept="image/*" className="sr-only" onChange={(ev) => uploadQR(m, ev.target.files[0])} />
                             </label>
@@ -1166,7 +1166,7 @@ export default function TripPage() {
               ].map(([k, v], idx) => (
                 <div key={k} style={{ ...CARD_TONAL, borderRadius: 12, padding: "11px 12px", minWidth: 0, gridColumn: !wide && idx === 0 ? "1 / -1" : undefined }}>
                   <div style={{ fontSize: "0.75rem", color: C.text2 }}>{k}</div>
-                  <div style={{ fontSize: wide ? "1.0625rem" : "1rem", fontWeight: 800, marginTop: 2, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{v}</div>
+                  <div style={{ fontSize: wide ? "1.125rem" : "1rem", fontWeight: 800, marginTop: 2, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{v}</div>
                 </div>
               ))}
             </div>
@@ -1217,13 +1217,13 @@ export default function TripPage() {
             <h2 style={sectionHead}>Fact thú vị</h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9 }}>
               <div style={{ background: C.sun, color: C.ink, borderRadius: 12, padding: 14 }}>
-                <div style={{ fontSize: "0.6875rem", opacity: 0.75 }}>Đại gia của chuyến đi 👑</div>
-                <div style={{ fontWeight: 800, fontSize: "1.0625rem", marginTop: 3 }}>{hasTopSpender ? topSpender.name : "—"}</div>
+                <div style={{ fontSize: "0.75rem", opacity: 0.75 }}>Đại gia của chuyến đi 👑</div>
+                <div style={{ fontWeight: 800, fontSize: "1.125rem", marginTop: 3 }}>{hasTopSpender ? topSpender.name : "—"}</div>
                 <div style={{ fontSize: "0.75rem", opacity: 0.8 }}>{hasTopSpender ? "ứng trước " + fmt(paidReal[topSpender.id]) : ""}</div>
               </div>
               <div style={{ background: C.sand, color: C.ink, borderRadius: 12, padding: 14 }}>
-                <div style={{ fontSize: "0.6875rem", opacity: 0.85 }}>Khoản chi khủng nhất 💸</div>
-                <div style={{ fontWeight: 800, fontSize: "0.90625rem", marginTop: 3, color: C.ink }}>{biggestExpense?.name || "—"}</div>
+                <div style={{ fontSize: "0.75rem", opacity: 0.85 }}>Khoản chi khủng nhất 💸</div>
+                <div style={{ fontWeight: 800, fontSize: "0.9375rem", marginTop: 3, color: C.ink }}>{biggestExpense?.name || "—"}</div>
                 <div style={{ fontSize: "0.75rem" }}>{biggestExpense ? fmt(toVND(biggestExpense.amount, biggestExpense.currency, rates)) : ""}</div>
               </div>
             </div>
@@ -1266,7 +1266,7 @@ export default function TripPage() {
           const stickyLeft = scrollMode ? { position: "sticky", left: 0, zIndex: 1 } : {};
           const itemCell = { padding: "7px 8px", borderRadius: 6, textAlign: "left", fontSize: "0.75rem", lineHeight: 1.35, ...stickyLeft };
           const numCell = { padding: "10px 2px", borderRadius: 6, textAlign: "center", fontSize: "0.75rem", whiteSpace: "nowrap" };
-          const subStyle = { fontSize: "0.6875rem", color: C.text2, fontWeight: 400 };
+          const subStyle = { fontSize: "0.75rem", color: C.text2, fontWeight: 400 };
           const thStyle = {
             padding: "10px 0 6px", fontSize: "0.75rem", fontWeight: 700, color: C.ink, background: C.paper,
             overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
@@ -1334,7 +1334,7 @@ export default function TripPage() {
 
           if (entries.length === 0) {
             return (
-              <div style={{ ...CARD_TONAL, borderRadius: 12, padding: 20, textAlign: "center", color: C.text2, fontSize: "0.875rem" }}>
+              <div style={{ ...CARD_TONAL, borderRadius: 12, padding: 20, textAlign: "center", color: C.text2, fontSize: "0.9375rem" }}>
                 Chưa có khoản nào để tổng hợp.
               </div>
             );
@@ -1342,7 +1342,7 @@ export default function TripPage() {
 
           return (
             <>
-              <div style={{ fontSize: "0.78125rem", color: C.text2, background: C.fill, borderRadius: 10, padding: "10px 12px", marginBottom: 12, lineHeight: 1.5 }}>
+              <div style={{ fontSize: "0.75rem", color: C.text2, background: C.fill, borderRadius: 10, padding: "10px 12px", marginBottom: 12, lineHeight: 1.5 }}>
                 Xem lại trước khi chuyển tiền: có khoản nào thừa hoặc thiếu không, mỗi khoản chia đúng người và đúng số tiền chưa.
                 Thấy sai thì bấm tên khoản để sửa.
               </div>
@@ -1401,7 +1401,7 @@ export default function TripPage() {
                 <span>— Không liên quan</span>
                 {me && <span>Cột nền xanh nhạt là của bạn</span>}
               </div>
-              <div style={{ fontSize: "0.71875rem", color: C.text2, marginTop: 6 }}>
+              <div style={{ fontSize: "0.75rem", color: C.text2, marginTop: 6 }}>
                 Số làm tròn đến nghìn đồng. Số chính xác xem ở tab Tổng kết.
               </div>
             </>
@@ -1427,7 +1427,7 @@ export default function TripPage() {
             style={{ background: editingId ? C.attention : "#fff", width: "100%", maxWidth: 640, maxHeight: "92dvh", overflowY: "auto", borderRadius: "18px 18px 0 0", padding: "8px 16px calc(16px + env(safe-area-inset-bottom, 0px))" }}>
             <div style={{ width: 38, height: 4, borderRadius: 4, background: C.line, margin: "0 auto 8px" }} aria-hidden="true" />
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
-              <h2 id="sheet-title" style={{ flex: 1, fontSize: "1.0625rem", fontWeight: 800, color: C.ink }}>{editingId ? "Sửa khoản đã nhập" : "Thêm khoản mới"}</h2>
+              <h2 id="sheet-title" style={{ flex: 1, fontSize: "1.125rem", fontWeight: 800, color: C.ink }}>{editingId ? "Sửa khoản đã nhập" : "Thêm khoản mới"}</h2>
               {editingId && (
                 // Xóa nằm trong chế độ sửa: danh sách gọn hơn, xóa vẫn có hộp xác nhận
                 <button type="button" onClick={() => setDeleteTarget(entries.find((x) => x.id === editingId))}
@@ -1509,12 +1509,12 @@ export default function TripPage() {
               ))}
 
               <section style={{ marginTop: 20, background: C.fill, borderRadius: 12, padding: "12px 14px" }}>
-                <h3 style={{ fontSize: "0.875rem", fontWeight: 800, color: C.ink, marginBottom: 8 }}>Các nút trên cùng</h3>
+                <h3 style={{ fontSize: "0.9375rem", fontWeight: 800, color: C.ink, marginBottom: 8 }}>Các nút trên cùng</h3>
                 <dl style={{ display: "grid", gap: 8 }}>
                   {buttons.map(([name, desc]) => (
                     <div key={name}>
                       <dt style={{ fontSize: "0.84375rem", fontWeight: 700, color: C.ink }}>{name}</dt>
-                      <dd style={{ fontSize: "0.8125rem", color: C.text2, lineHeight: 1.5 }}>{desc}</dd>
+                      <dd style={{ fontSize: "0.84375rem", color: C.text2, lineHeight: 1.5 }}>{desc}</dd>
                     </div>
                   ))}
                 </dl>
@@ -1573,7 +1573,7 @@ export default function TripPage() {
             <div style={{ marginBottom: 24 }}>
               {members.map((m) => (
                 <div key={m.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "9px 0" }}>
-                  <span style={{ fontSize: "0.90625rem" }}>{m.name}</span>
+                  <span style={{ fontSize: "0.9375rem" }}>{m.name}</span>
                   <button onClick={() => openRenameMember(m)}
                     style={{ border: "none", background: "none", color: C.text2, fontSize: "0.84375rem", fontWeight: 600, padding: "8px 0", cursor: "pointer" }}>
                     Sửa tên
@@ -1596,7 +1596,7 @@ export default function TripPage() {
               ))}
               {ratesDraft && (
                 <button onClick={() => saveRates({ ...rates, ...ratesDraft }).then((ok) => { if (ok) setRatesDraft(null); })}
-                  style={{ background: C.tealText, color: "#fff", border: "none", borderRadius: 8, padding: "8px 14px", fontWeight: 700, cursor: "pointer", fontSize: "0.78125rem", alignSelf: "flex-start" }}>
+                  style={{ background: C.tealText, color: "#fff", border: "none", borderRadius: 8, padding: "8px 14px", fontWeight: 700, cursor: "pointer", fontSize: "0.84375rem", alignSelf: "flex-start" }}>
                   Lưu tỉ giá
                 </button>
               )}
@@ -1605,12 +1605,12 @@ export default function TripPage() {
               <input placeholder="Mã (vd JPY)" aria-label="Mã tiền tệ mới" value={newCur} onChange={(e) => setNewCur(e.target.value)} className="inp" style={{ flex: 1, minWidth: 90 }} />
               <input type="number" placeholder="Tỉ giá ra VND" aria-label="Tỉ giá tiền tệ mới ra VND" value={newRate} onChange={(e) => setNewRate(e.target.value)} className="inp" style={{ flex: 1, minWidth: 100 }} />
               <button onClick={addCurrency}
-                style={{ background: C.coral, color: C.ink, border: "none", borderRadius: 8, padding: "8px 16px", fontWeight: 700, cursor: "pointer", fontSize: "0.8125rem", display: "inline-flex", alignItems: "center", gap: 4 }}>
+                style={{ background: C.coral, color: C.ink, border: "none", borderRadius: 8, padding: "8px 16px", fontWeight: 700, cursor: "pointer", fontSize: "0.84375rem", display: "inline-flex", alignItems: "center", gap: 4 }}>
                 <Plus size={14} weight="bold" aria-hidden="true" />Thêm
               </button>
             </div>
-            {curError && <div style={{ fontSize: "0.8125rem", color: C.ink, background: C.attention, borderRadius: 10, padding: "8px 12px", marginTop: 8 }}>{curError}</div>}
-            <div style={{ fontSize: "0.71875rem", color: C.text2, marginTop: 10 }}>
+            {curError && <div style={{ fontSize: "0.84375rem", color: C.ink, background: C.attention, borderRadius: 10, padding: "8px 12px", marginTop: 8 }}>{curError}</div>}
+            <div style={{ fontSize: "0.75rem", color: C.text2, marginTop: 10 }}>
               Cả nhóm dùng chung các tỉ giá này. Sửa xong nhớ bấm Lưu tỉ giá.
             </div>
           </div>
@@ -1624,7 +1624,7 @@ export default function TripPage() {
           style={{ position: "fixed", inset: 0, background: "rgba(2,48,71,.55)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 70, cursor: "pointer", padding: 16 }}>
           <div role="dialog" aria-modal="true" aria-labelledby="member-title" onClick={(e) => e.stopPropagation()}
             style={{ background: "#fff", borderRadius: 16, padding: 20, maxWidth: 340, width: "100%", cursor: "default" }}>
-            <div id="member-title" style={{ fontWeight: 800, fontSize: "1rem", color: C.ink, marginBottom: 14 }}>
+            <div id="member-title" style={{ fontWeight: 800, fontSize: "1.125rem", color: C.ink, marginBottom: 14 }}>
               {memberModal.mode === "add" ? "Thêm thành viên" : `Đổi tên "${memberModal.oldName}"`}
             </div>
             <input className="inp" autoFocus value={memberNameInput}
@@ -1634,11 +1634,11 @@ export default function TripPage() {
               style={{ marginBottom: 16 }} />
             <div style={{ display: "flex", gap: 8 }}>
               <button onClick={() => setMemberModal(null)}
-                style={{ flex: 1, background: C.fill, border: "none", color: C.ink, borderRadius: 10, padding: "10px 0", fontWeight: 600, cursor: "pointer", fontSize: "0.875rem" }}>
+                style={{ flex: 1, background: C.fill, border: "none", color: C.ink, borderRadius: 10, padding: "10px 0", fontWeight: 600, cursor: "pointer", fontSize: "0.9375rem" }}>
                 Hủy
               </button>
               <button onClick={submitMemberModal} disabled={memberBusy || !memberNameInput.trim()}
-                style={{ flex: 1, background: memberBusy ? C.fill : C.coral, border: "none", color: memberBusy ? C.text2 : C.ink, borderRadius: 10, padding: "10px 0", fontWeight: 700, cursor: memberBusy ? "wait" : "pointer", fontSize: "0.875rem" }}>
+                style={{ flex: 1, background: memberBusy ? C.fill : C.coral, border: "none", color: memberBusy ? C.text2 : C.ink, borderRadius: 10, padding: "10px 0", fontWeight: 700, cursor: memberBusy ? "wait" : "pointer", fontSize: "0.9375rem" }}>
                 {memberBusy ? "Đang lưu..." : "Lưu"}
               </button>
             </div>
@@ -1650,7 +1650,7 @@ export default function TripPage() {
       {askWho && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(2,48,71,.55)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 65, padding: 16 }}>
           <div role="dialog" aria-modal="true" aria-labelledby="who-title" style={{ background: "#fff", borderRadius: 16, padding: 20, maxWidth: 360, width: "100%", maxHeight: "85vh", overflowY: "auto" }}>
-            <div id="who-title" style={{ fontWeight: 800, fontSize: "1.0625rem", color: C.ink, marginBottom: 4 }}>Bạn là ai trong chuyến này?</div>
+            <div id="who-title" style={{ fontWeight: 800, fontSize: "1.125rem", color: C.ink, marginBottom: 4 }}>Bạn là ai trong chuyến này?</div>
             <div style={{ fontSize: "0.84375rem", color: C.text2, lineHeight: 1.5, marginBottom: 14 }}>
               App sẽ điền sẵn tên bạn khi nhập khoản chi và đưa phần của bạn lên đầu. Chỉ nhớ trên máy này.
             </div>
@@ -1680,8 +1680,8 @@ export default function TripPage() {
           style={{ position: "fixed", inset: 0, background: "rgba(2,48,71,.55)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 72, cursor: "pointer", padding: 16 }}>
           <div role="alertdialog" aria-modal="true" aria-labelledby="delete-title" onClick={(e) => e.stopPropagation()}
             style={{ background: "#fff", borderRadius: 16, padding: 20, maxWidth: 340, width: "100%", cursor: "default" }}>
-            <div id="delete-title" style={{ fontWeight: 800, fontSize: "1rem", color: C.ink, marginBottom: 6 }}>Xóa khoản này?</div>
-            <div style={{ fontSize: "0.875rem", color: C.text2, lineHeight: 1.5, marginBottom: 16 }}>
+            <div id="delete-title" style={{ fontWeight: 800, fontSize: "1.125rem", color: C.ink, marginBottom: 6 }}>Xóa khoản này?</div>
+            <div style={{ fontSize: "0.9375rem", color: C.text2, lineHeight: 1.5, marginBottom: 16 }}>
               {deleteTarget.type === "transfer"
                 ? `${nameOf(deleteTarget.payer_id)} trả nợ ${nameOf(deleteTarget.participant_ids[0])}`
                 : deleteTarget.name}
@@ -1689,11 +1689,11 @@ export default function TripPage() {
             </div>
             <div style={{ display: "flex", gap: 8 }}>
               <button data-autofocus onClick={() => setDeleteTarget(null)} disabled={deleting}
-                style={{ flex: 1, background: C.fill, border: "none", color: C.ink, borderRadius: 10, padding: "12px 0", fontWeight: 600, cursor: "pointer", fontSize: "0.875rem", whiteSpace: "nowrap" }}>
+                style={{ flex: 1, background: C.fill, border: "none", color: C.ink, borderRadius: 10, padding: "12px 0", fontWeight: 600, cursor: "pointer", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                 Giữ lại
               </button>
               <button onClick={confirmDelete} disabled={deleting}
-                style={{ flex: 1, background: C.ink, border: "none", color: "#fff", borderRadius: 10, padding: "12px 0", fontWeight: 700, cursor: deleting ? "wait" : "pointer", fontSize: "0.875rem", whiteSpace: "nowrap" }}>
+                style={{ flex: 1, background: C.ink, border: "none", color: "#fff", borderRadius: 10, padding: "12px 0", fontWeight: 700, cursor: deleting ? "wait" : "pointer", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                 {deleting ? "Đang xóa..." : "Xóa khoản này"}
               </button>
             </div>
@@ -1707,17 +1707,17 @@ export default function TripPage() {
           style={{ position: "fixed", inset: 0, background: "rgba(2,48,71,.55)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 72, cursor: "pointer", padding: 16 }}>
           <div role="dialog" aria-modal="true" aria-labelledby="login-title" onClick={(e) => e.stopPropagation()}
             style={{ background: "#fff", borderRadius: 16, padding: 20, maxWidth: 340, width: "100%", cursor: "default" }}>
-            <div id="login-title" style={{ fontWeight: 800, fontSize: "1rem", color: C.ink, marginBottom: 6 }}>Lưu chuyến này vào tài khoản?</div>
-            <div style={{ fontSize: "0.875rem", color: C.text2, lineHeight: 1.5, marginBottom: 16 }}>
+            <div id="login-title" style={{ fontWeight: 800, fontSize: "1.125rem", color: C.ink, marginBottom: 6 }}>Lưu chuyến này vào tài khoản?</div>
+            <div style={{ fontSize: "0.9375rem", color: C.text2, lineHeight: 1.5, marginBottom: 16 }}>
               Bạn sẽ đăng nhập bằng Google. Sau đó chuyến này nằm trong danh sách ở trang chủ, mở lại lúc nào cũng được, kể cả khi đổi máy.
             </div>
             <div style={{ display: "flex", gap: 8 }}>
               <button onClick={() => setLoginPrompt(false)}
-                style={{ flex: 1, background: C.fill, border: "none", color: C.ink, borderRadius: 10, padding: "12px 0", fontWeight: 600, cursor: "pointer", fontSize: "0.875rem", whiteSpace: "nowrap" }}>
+                style={{ flex: 1, background: C.fill, border: "none", color: C.ink, borderRadius: 10, padding: "12px 0", fontWeight: 600, cursor: "pointer", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                 Để sau
               </button>
               <button onClick={startLogin}
-                style={{ flex: 1, background: C.ink, border: "none", color: "#fff", borderRadius: 10, padding: "12px 0", fontWeight: 700, cursor: "pointer", fontSize: "0.875rem", whiteSpace: "nowrap" }}>
+                style={{ flex: 1, background: C.ink, border: "none", color: "#fff", borderRadius: 10, padding: "12px 0", fontWeight: 700, cursor: "pointer", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                 Đăng nhập Google
               </button>
             </div>
@@ -1735,7 +1735,7 @@ export default function TripPage() {
           {toast.kind === "error" && <WarningCircle size={18} weight="fill" color={C.sun} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />}
           <div>
             <div>{toast.text}</div>
-            {toast.detail && <div style={{ fontSize: "0.71875rem", fontWeight: 400, marginTop: 3, wordBreak: "break-word", opacity: 0.8 }}>{toast.detail}</div>}
+            {toast.detail && <div style={{ fontSize: "0.75rem", fontWeight: 400, marginTop: 3, wordBreak: "break-word", opacity: 0.8 }}>{toast.detail}</div>}
           </div>
         </div>
       )}
@@ -1746,16 +1746,16 @@ export default function TripPage() {
           style={{ position: "fixed", inset: 0, background: "rgba(2,48,71,.72)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 50, cursor: "pointer", padding: 20 }}>
           <div role="dialog" aria-modal="true" aria-label={`Mã QR của ${nameOf(qrView)}`} onClick={(e) => e.stopPropagation()}
             style={{ background: "#fff", borderRadius: 16, padding: 20, textAlign: "center", maxWidth: 360, width: "100%", maxHeight: "calc(100dvh - 40px)", display: "flex", flexDirection: "column", cursor: "default" }}>
-            <div style={{ fontWeight: 800, fontSize: "1rem", marginBottom: 12, flexShrink: 0 }}>Chuyển tiền cho {nameOf(qrView)}</div>
+            <div style={{ fontWeight: 800, fontSize: "1.125rem", marginBottom: 12, flexShrink: 0 }}>Chuyển tiền cho {nameOf(qrView)}</div>
             {/* Ảnh cao (vd QR in trên thiệp) được thu nhỏ cho vừa, để tiêu đề và nút Đóng luôn nằm trong màn hình */}
             <img src={memberOf(qrView).qr_url} alt={`QR của ${nameOf(qrView)}`}
               style={{ display: "block", maxWidth: "100%", width: "auto", height: "auto", maxHeight: "100%", minHeight: 0, flex: "0 1 auto", objectFit: "contain", alignSelf: "center", borderRadius: 10 }} />
             {/* Ai có link cũng đổi được ảnh QR, nên nhắc người chuyển tự kiểm tra tên chủ tài khoản */}
-            <div style={{ fontSize: "0.8125rem", color: C.ink, background: C.attention, borderRadius: 10, padding: "9px 12px", marginTop: 12, lineHeight: 1.45, textAlign: "left", flexShrink: 0 }}>
+            <div style={{ fontSize: "0.84375rem", color: C.ink, background: C.attention, borderRadius: 10, padding: "9px 12px", marginTop: 12, lineHeight: 1.45, textAlign: "left", flexShrink: 0 }}>
               Trước khi chuyển, kiểm tra tên chủ tài khoản trong app ngân hàng đúng là {nameOf(qrView)}.
             </div>
             <button onClick={() => setQrView(null)}
-              style={{ marginTop: 14, width: "100%", padding: 10, background: C.ink, color: "#fff", border: "none", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: "0.875rem", flexShrink: 0 }}>
+              style={{ marginTop: 14, width: "100%", padding: 10, background: C.ink, color: "#fff", border: "none", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: "0.9375rem", flexShrink: 0 }}>
               Đóng
             </button>
           </div>

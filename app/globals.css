@@ -93,7 +93,7 @@ label:has(> .sr-only:focus-visible) {
   border-radius: 9px;
   background: #023047;
   color: #fff;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0;
